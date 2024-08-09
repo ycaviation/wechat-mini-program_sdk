@@ -1,0 +1,20 @@
+<!--pages/bleList/bleList.wxml-->
+<!-- <i-button bind:click="stopScanBle" size="small" type="error">停止搜索</i-button> -->
+<view wx:if="{{!isConnectedBluetooth}}">
+  <i-cell-group wx:for="{{devices}}">
+    <i-cell title="{{item.name}}" data-device-id="{{item.deviceId}}" data-ios-device-id="{{item.iosDeviceId}}" data-name="{{item.name || item.localName}}" bind:click="createBLEConnection" label="{{item.iosDeviceId}}" value="信号强度:{{item.RSSI}}DBM">
+    </i-cell>
+  </i-cell-group>
+  <view wx:if="{{devices.length==0}}">
+    <i-load-more tip="正在寻找可连接设备" />
+  </view>
+</view>
+
+<!-- 已连接显示设备信息 以及断开按钮 -->
+<view class="ok_connect_view" wx:else="{{!isConnectedBluetooth}}">
+  <view>设备名称：{{BDevName}}</view>
+  <button bindtap="closeBLEConnection">断开连接</button>
+</view>
+<!-- 没有搜索到给提示 -->
+<import src="../template/alertTemplate.wxml"/>
+<template is="comm_alert"/>

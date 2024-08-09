@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/bleList/bleList",
+    "pages/cmdView/read/readView",
+    "pages/cmdView/wirte/writeView",
+    "pages/cmdView/sync/syncView",
+    "pages/cmdView/appSet/appSet"
+  ],
+  "window": {
+    "navigationBarTitleText": "smartHealth wecharSDK Demo"
+  },
+  "plugins": {
+    
+    "hello-plugin": {
+      "version": "1.0.11",
+      "provider": "wxe1e0a9838f57e796"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "i-tab-bar": "./dist/tab-bar/index",
+    "i-tab-bar-item": "./dist/tab-bar-item/index",
+    "i-message": "./dist/message/index",
+    "i-toast": "./dist/toast/index",
+    "i-cell-group": "./dist/cell-group/index",
+    "i-cell": "./dist/cell/index",
+    "i-button": "./dist/button/index",
+    "i-load-more": "./dist/load-more/index",
+    "i-switch": "./dist/switch/index",
+    "i-icon": "./dist/icon/index",
+    "i-input": "./dist/input/index",
+    "i-input-number": "./dist/input-number/index",
+    "i-radio-group": "./dist/radio-group/index",
+    "i-radio": "./dist/radio/index",
+    "i-panel": "./dist/panel/index"
+  }
+}

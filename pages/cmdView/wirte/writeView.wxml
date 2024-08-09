@@ -1,0 +1,135 @@
+<!--pages/cmdView/cmdView.wxml-->
+<!-- 响应窗口 -->
+<import src="../../template/commonHeader.wxml" />
+<template is="common_header" data="{{canvasText}}" />
+<!-- 列表 -->
+<view style="margin-top: 600rpx;">
+  <i-cell-group>
+    <i-cell title="设置手表日期" bindtap="isclickTime"></i-cell>
+    <i-cell wx:if="{{timeFlag}}">
+      <view class="section">
+        <picker mode="multiSelector" bindchange="bindMultiPickerChange" bindcolumnchange="bindMultiPickerColumnChange" value="{{multiIndex}}" range="{{multiArray}}">
+          <input value='{{time}}' placeholder='选择时间' disabled />
+        </picker>
+        <button class="mini-btn" style="margin-top: 5px;" type="primary" size="mini" bindtap="confirmTime">执行</button>
+      </view>
+    </i-cell>
+    <i-cell title="设置手表佩戴位置" bindtap="isclickWatchLocation"></i-cell>
+    <i-cell wx:if="{{locationFlag}}">
+      <i-switch value="{{watchLocation}}" bind:change="onLocationChange" slot="footer">
+        <view slot="open">左</view>
+        <view slot="close">右</view>
+      </i-switch>
+    </i-cell>
+    <i-cell title="设置防丢开关" bindtap="isClickDeviceAntiLost"></i-cell>
+    <i-cell wx:if="{{antiLostFlag}}">
+      <i-switch value="{{isEnableAntiLost}}" bind:change="isEnableDeviceAntiLost" slot="footer">
+        <view slot="open">开</view>
+        <view slot="close">关</view>
+      </i-switch>
+    </i-cell>
+    <i-cell title="设置心率报警" bindtap="isClick" data-item="heartLineFlag"></i-cell>
+    <i-cell wx:if="{{heartLineFlag}}">
+
+      <view style="display:inline">
+        <text> 心率阈值 </text>
+        <i-input-number value="{{minHeartLine}}" min="1" max="200" bindchange="handleChangeMinHeardLine" /> -
+        <i-input-number value="{{maxHeartLine}}" min="1" max="200" bindchange="handleChangeMaxHeardLine" />
+      </view>
+      <i-switch value="{{isEnableheartLineAlert}}" style="display: inline-block;" bind:change="onchangeHeardLine" slot="footer">
+        <view slot="open">开</view>
+        <view slot="close">关</view>
+      </i-switch>
+      <button class="mini-btn" style="margin-top: 5px;" type="primary" size="mini" bindtap="confirmHeardLine">执行</button>
+    </i-cell>
+    <i-cell title="设置心率监测模式" bindtap="isClick" data-item="heartLineMonitoringFlag"></i-cell>
+    <i-cell wx:if="{{heartLineMonitoringFlag}}">
+      <i-switch value="{{isEnableHeartLineMonitoringAlert}}" style="display: inline-block;" bind:change="onchangeHeartLineMonitoring" slot="footer">
+        <view slot="open">手</view>
+        <view slot="close">自</view>
+      </i-switch>
+      <text>间隔时间（分）</text>
+      <i-input-number value="{{heartLineMonitoringNum}}" min="1" max="60" bindchange="handleChangeHeartLineMonitoring" />
+      <button class="mini-btn" style="margin-top: 5px;" type="primary" size="mini" bindtap="confirmHeartLineMonitoring">执行</button>
+    </i-cell>
+    <i-cell title="设置温度报警" bindtap="isClick" data-item="temperatureFlag"></i-cell>
+    <i-cell wx:if="{{temperatureFlag}}">
+      <view style="display:inline">
+        <text> 温度阈值 </text>
+        <i-input value="{{minTemperature}}" title="最低报警温度℃" bind:change="handleChangeMinTemperature" /> -
+        <i-input value="{{maxTemperature}}" title="最高报警温度℃" bind:change="handleChangeMaxTemperature" />
+      </view>
+      <i-switch value="{{isEnableTemperatureAlert}}" style="display: inline-block;" bind:change="onchangeTemperature" slot="footer">
+        <view slot="open">开</view>
+        <view slot="close">关</view>
+      </i-switch>
+      <button class="mini-btn" style="margin-top: 5px;" type="primary" size="mini" bindtap="confirmtemperature">执行</button>
+    </i-cell>
+    <i-cell title="设置温度监测模式" bindtap="isClick" data-item="tmperatureModeFlag"></i-cell>
+    <i-cell wx:if="{{tmperatureModeFlag}}">
+      <i-switch value="{{isEnableTmperatureModeAlert}}" style="display: inline-block;" bind:change="onchangeTmperatureMode" slot="footer">
+        <view slot="open">手</view>
+        <view slot="close">自</view>
+      </i-switch>
+      <text>间隔时间（分）</text>
+      <i-input-number value="{{temperatureModeNum}}" min="1" max="60" bindchange="handleChangeTmperatureMode" />
+      <button class="mini-btn" style="margin-top: 5px;" type="primary" size="mini" bindtap="confirmTmperatureMode">执行</button>
+    </i-cell>
+    <i-cell title="恢复出厂设置" bindtap="resetWatch"></i-cell>
+    <i-cell title="设置语言" bindtap="isClick" data-item="languageFlag"></i-cell>
+    <i-cell wx:if="{{languageFlag}}">
+      <i-radio-group current="{{currentLanguage}}" bindchange="handleLanguageChange">
+        <i-radio position="left" value="中文"></i-radio>
+        <i-radio position="left" value="英文"></i-radio>
+      </i-radio-group>
+    </i-cell>
+    <i-cell title="设置是否抬腕亮屏" bindtap="isClick" data-item="brightScreenFlag"></i-cell>
+    <i-cell wx:if="{{brightScreenFlag}}">
+      <i-radio-group current="{{brightScreen}}" bindchange="handleBrightScreenChange">
+        <i-radio position="left" value="开启"></i-radio>
+        <i-radio position="left" value="禁用"></i-radio>
+      </i-radio-group>
+    </i-cell>
+    <picker bindchange="brigthessChang" value="{{brightnessIndex}}" range="{{brightnessList}}">
+      <i-cell class="picker" title="设置屏幕亮度"></i-cell>
+    </picker>
+    <picker bindchange="skinColorChang" value="{{skinColorIndex}}" range="{{skinColorList}}">
+      <i-cell class="picker" title="设置佩戴者肤色"></i-cell>
+    </picker>
+    <picker bindchange="themeChang" value="{{themeIndex}}" range="{{themeList}}">
+      <i-cell class="picker" title="设置主题样式"></i-cell>
+    </picker>
+    <i-cell title="设置勿扰时间" bindtap="isClick" data-item="notDisturbFlag"></i-cell>
+    <i-cell wx:if="{{notDisturbFlag}}">
+      <i-radio-group current="{{notDisturbState}}" bindchange="notDisturbChange">
+        <i-radio position="left" value="开启"></i-radio>
+        <i-radio position="left" value="禁用"></i-radio>
+      </i-radio-group>
+      <i-input value="{{ notDisturbStartHour }}" title="开始时间(0~23时):" type="number" mode="wrapped" bind:change="notDisturbStartHourChange" maxlength="2" placeholder="0~23时" />
+      <i-input value="{{ notDisturbStartMinute }}" title="开始时间(0~59分):" type="number" mode="wrapped" bind:change="notDisturbStartMinuteChange" maxlength="2" placeholder="0~59分" />
+      <i-input value="{{ notDisturbEndHour }}" title="结束时间(0~23时)" type="number" mode="wrapped" bind:change="notDisturbEndHourChange" maxlength="2" placeholder="0~23时" />
+      <i-input value="{{ notDisturbEndMinute}}" title="结束时间(0~59分)" type="number" mode="wrapped" bind:change="notDisturbEndMinuteChange" maxlength="2" placeholder="0~59分" />
+      <button class="mini-btn" style="margin-top: 5px;" type="primary" size="mini" mode="wrapped" bindtap="confirmNotDisturb">执行</button>
+    </i-cell>
+    <i-cell title="设置步数目标" bindtap="isClick" data-item="stepGoalFlag"></i-cell>
+    <i-cell wx:if="{{stepGoalFlag}}">
+      <i-input value="{{ stepGoal }}" title="步数目标：" type="number" mode="wrapped" bind:change="stepGoalChange" placeholder="10000" />
+      <button class="mini-btn" style="margin-top: 5px;" type="primary" size="mini" mode="wrapped" bindtap="confirmStepGoal">执行</button>
+    </i-cell>
+    <i-cell title="设置睡眠目标" bindtap="isClick" data-item="sleepGoalFlag"></i-cell>
+    <i-cell wx:if="{{sleepGoalFlag}}">
+      <i-input value="{{ sleepHourGoal }}" title="步数目标：" type="number" mode="wrapped" bind:change="sleepHourGoalChange" placeholder="10000" />
+      <i-input value="{{ sleepMinuteGoal }}" title="步数目标：" type="number" mode="wrapped" bind:change="sleepMinuteGoalChange" placeholder="10000" />
+      <button class="mini-btn" style="margin-top: 5px;" type="primary" size="mini" mode="wrapped" bindtap="confirmSleepGoal">执行</button>
+		</i-cell>
+		
+		<i-cell title="久坐提醒" bindtap="sedentaryReminderSetting" ></i-cell>
+		<i-cell title="单位设置" bindtap="unitSetting" ></i-cell>
+    <i-cell title="个人信息" bindtap="userInfoSeting" ></i-cell>
+    <i-cell title="发送健康内容" bindtap="sendHealthInfo" ></i-cell>
+
+  </i-cell-group>
+</view>
+<!-- 没有搜索到给提示 -->
+<import src="../../template/alertTemplate.wxml" />
+<template is="comm_alert" />

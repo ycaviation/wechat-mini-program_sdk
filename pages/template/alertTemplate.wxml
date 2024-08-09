@@ -1,0 +1,5 @@
+<template name="comm_alert">
+  <i-message id="message" />
+  <i-toast id="toast" />
+</template>
+  

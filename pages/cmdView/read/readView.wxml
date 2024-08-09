@@ -1,0 +1,21 @@
+<!--pages/cmdView/cmdView.wxml-->
+<import src="../../template/commonHeader.wxml" />
+<template is="common_header" data="{{canvasText}}"/>
+<view style="margin-top: 600rpx;">
+<!-- 列表 -->
+<i-cell-group>
+    <i-cell title="蓝牙设备基本信息" bindtap="queryDeviceBasicInfo" ></i-cell>
+    <i-cell title="蓝牙MAC地址" bindtap="queryDeviceMacAddress"></i-cell>
+    <i-cell title="蓝牙设备主题信息" bindtap="queryDeviceTheme" ></i-cell>
+    <i-cell title="蓝牙设备平台" bindtap="queryDeviceMcu" ></i-cell>
+    <i-cell title="获取实时温度" bindtap="queryTemperature" ></i-cell>
+		<i-cell title="获取设备闹钟信息" bindtap="queryAlarmClock" ></i-cell>
+		<i-cell title="添加闹钟" bindtap="addAlarmClock" ></i-cell>
+		<i-cell title="修改闹钟" bindtap="modityAlarmClock" ></i-cell>
+    <i-cell title="删除闹钟" bindtap="deleteAlarmClock" ></i-cell>
+    
+</i-cell-group>
+</view>
+<!-- 没有搜索到给提示 -->
+<import src="../../template/alertTemplate.wxml"/>
+<template is="comm_alert"/>

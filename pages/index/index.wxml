@@ -1,0 +1,24 @@
+<!--index.wxml-->
+
+<view class="header">
+  <view class="ble_status_view" bindtap="clickConnectBle">
+    <image style="width: 30px;height: 30px;" src="/image/{{blebuttonText}}"></image>
+  </view>
+</view>
+<view class="conctent">
+  <i-cell-group wx:if="{{isConnectedBluetooth}}">
+    <i-cell title="读取设备信息" is-link url="/pages/cmdView/read/readView"></i-cell>
+    <i-cell title="设置设备" is-link url="/pages/cmdView/wirte/writeView"></i-cell>
+    <i-cell title="同步删除健康数据" is-link url="/pages/cmdView/sync/syncView"></i-cell>
+    <i-cell title="APP控制" is-link url="/pages/cmdView/appSet/appSet"></i-cell>
+  </i-cell-group>
+</view>
+<view class="foot">
+
+</view>
+
+<view>
+  <!-- 引入提示框组件 -->
+  <import src="../template/alertTemplate.wxml" />
+  <template is="comm_alert" />
+</view>

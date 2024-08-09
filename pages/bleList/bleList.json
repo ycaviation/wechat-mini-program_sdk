@@ -1,0 +1,13 @@
+{
+  "usingComponents": {},
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "scan Bluetooth list",
+    "backgroundColor": "#eeeeee",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": "true"
+  },
+  "enablePullDownRefresh": true
+ 
+}

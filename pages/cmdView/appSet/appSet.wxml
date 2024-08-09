@@ -1,0 +1,40 @@
+<!--pages/cmdView/appSet/appSet.wxml-->
+<import src="../../template/commonHeader.wxml" />
+<template is="common_header" data="{{canvasText}}" />
+<!-- 列表 -->
+<view style="margin-top: 600rpx;">
+
+
+  <i-panel title="实时数据上传">
+    <i-cell-group>
+      <i-cell title="开启血压数据实时上传" bindtap="realTimeBloodPressureUplod" data-flag="true"></i-cell>
+      <i-cell title="关闭血压数据实时上传" bindtap="realTimeBloodPressureUplod" data-flag="false"></i-cell>、
+    </i-cell-group>
+  </i-panel>
+
+  <i-panel title="设备系统操作">
+    <i-cell-group>
+      <i-cell title="关机" data-system="01" bindtap="systemOperator"></i-cell>
+      <i-cell title="运输模式" data-system="02" bindtap="systemOperator"></i-cell>
+      <i-cell title="复位重启" data-system="03" bindtap="systemOperator"></i-cell>
+    </i-cell-group>
+  </i-panel>
+  <i-cell-group>
+    <i-cell title="设置天气" bindtap="setWeather"></i-cell>
+    <i-cell title="查找设备" bindtap="findDevice"></i-cell>
+    <i-cell title="血压校准(115/75)" bindtap="BloodPressureCalibration"></i-cell>
+    <i-cell title="血糖校准(4.9 餐前)" bindtap="BloodGlucoseCalibration"></i-cell>
+    <i-cell title="尿酸校准" bindtap="UricAcidCalibration"></i-cell>
+    <i-cell title="血脂校准" bindtap="BloodFatCalibration"></i-cell>
+  </i-cell-group>
+
+  <i-cell-group>
+    <i-cell title="开启PPG上传" bindtap="uploadPPGDataOn"></i-cell> 
+    <i-cell title="关闭PPG上传" bindtap="uploadPPGDataOff"></i-cell>
+  </i-cell-group>
+
+
+</view>
+<!-- 没有搜索到给提示 -->
+<import src="../../template/alertTemplate.wxml" />
+<template is="comm_alert" />

@@ -1,0 +1,22 @@
+/* pages/cmdView/cmdView.wxss */
+#response_view {
+  width: 750rpx;
+  height: 500rpx;
+  display: block;
+  box-sizing: border-box;
+}
+
+#response_view textarea {
+  color: green;
+  background-color: black;
+  position: relative;
+  left: 22rpx;
+  top: 24rpx;
+  width: 702rpx;
+  height: 500rpx;
+  display: block;
+  box-sizing: border-box;
+  border-radius: 10px;
+  overflow-y: scroll;
+  overflow-x: auto;
+}

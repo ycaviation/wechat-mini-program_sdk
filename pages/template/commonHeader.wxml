@@ -1,0 +1,6 @@
+<template name="common_header" data="{{canvasText}}">
+  <view id="response_view" style="position: fixed; top:10px ;z-index: 1;">
+    <textarea maxlength="-1" row="10" cols="60" disabled value="{{canvasText}}">
+    </textarea>
+  </view>
+</template>

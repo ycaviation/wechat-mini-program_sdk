@@ -1,0 +1,17 @@
+<!--pages/cmdView/sync/syncView.wxml-->
+<import src="../../template/commonHeader.wxml" />
+<template is="common_header" data="{{canvasText}}"/>
+<view style="margin-top: 600rpx;">
+<!-- 列表 -->
+<i-cell-group>
+    <i-cell title="同步运动"  bindtap="syncStep"></i-cell>
+    <i-cell title="同步睡眠"  bindtap="syncSleep"></i-cell>
+    <i-cell title="同步心率"  bindtap="syncheaderLine"></i-cell>
+    <i-cell title="同步血压"  bindtap="syncBloodPressure"></i-cell>
+    <i-cell title="同步组合数据" bindtap="queryDeviceHealthData"></i-cell>
+    <i-cell title="同步有创综合数据" bindtap="syncInvasive"></i-cell>
+</i-cell-group>
+</view>
+<!-- 没有搜索到给提示 -->
+<import src="../../template/alertTemplate.wxml"/>
+<template is="comm_alert"/>
