@@ -4,30 +4,27 @@
 
 “玉成小程序SDK” 旨在为开发者提供一套便捷、高效的工具集，帮助其快速集成特定功能至微信小程序中，提升开发效率与质量，降低开发成本与难度。
 
-## 2.软件架构
+## 2.项目结构
 
-### 2.1目录结构
-
-1. **miniprogram**：项目根目录，存放小程序相关的所有代码和资源文件。
-2. **.vscode**：用于存放 VS Code 编辑器相关的配置文件，比如调试配置、格式化配置等，方便在 VS Code 中进行开发调试。
-3. **components**：存放自定义组件的目录。小程序开发者可以将一些复用性高的 UI 模块或功能模块封装成组件，放在此目录下，便于在不同页面中引用，提高代码复用率。
-4. **dist**：一般用于存放构建、打包后的文件。在开发过程中，可能会对代码进行压缩、合并等处理，最终生成的发布版本文件会放置在此目录。不过该目录在初始项目结构中可能为空，需构建操作后才会有内容。
-5. **doc**：用于存放项目相关文档，如接口文档、开发说明文档、需求文档等，方便开发团队成员查阅和维护项目相关信息。
-6. **image**：存放项目中用到的图片资源，包括图标、背景图、业务相关图片等，集中管理图片便于资源的引用和维护。
-7. **pages**：存放小程序各个页面的代码文件。每个页面通常包含 `.js`（逻辑层代码）、`.json`（配置文件）、`.wxml`（页面结构）、`.wxss`（页面样式）四个文件（若有自定义拓展可能更多），按功能或业务模块划分不同页面文件夹。
-8. **typings**：用于存放类型声明文件。在使用 TypeScript 开发小程序或者需要对代码进行类型检查、增强代码可读性和可维护性时，会在此目录下编写或存放相关类型声明文件。
-9. **utils**：存放工具函数的目录。可以将一些通用的函数，如数据处理函数、网络请求函数、时间格式化函数等放在这里，方便在不同页面和组件中调用。
-
-### 2.2配置文件
-
-1. **.gitignore**：Git 版本控制系统的忽略文件，用于指定哪些文件或目录不需要被 Git 跟踪，避免将一些不必要的文件（如编译生成的文件、本地配置文件等）提交到代码仓库。
-2. **app.js**：小程序的入口文件，在该文件中可以进行小程序的全局逻辑定义，比如监听小程序的生命周期函数（如 `onLaunch`、`onShow` 等），定义全局数据和方法等。
-3. **app.json**：小程序的全局配置文件，用于配置小程序的页面路径、窗口表现、标签导航、网络超时时间等全局性的设置。例如配置 `pages` 字段来指定小程序所有页面的路径，配置 `window` 字段来设置小程序窗口的标题、背景色等样式。
-4. **jsconfig.json**：用于配置 JavaScript 语言服务的相关设置，如智能提示、代码检查规则等，帮助开发者在开发过程中获得更好的代码编辑体验。
-5. **project.config.json**：项目配置文件，记录了小程序项目在开发工具中的一些配置信息，如项目名称、项目路径、编译模式、AppID 等，方便在不同开发环境中快速恢复项目配置。
-6. **project.private.config.json**：通常用于存放一些私有、不适合提交到公共代码仓库的项目配置信息，如本地调试的特殊配置、个人开发环境相关配置等。
-7. **README.md**：项目说明文档，一般用于介绍项目的功能、开发背景、使用方法、部署步骤等信息，方便其他开发者了解和参与项目开发。
-8. **sitemap.json**：用于配置小程序及其页面是否被微信索引，通过配置该文件可以控制小程序页面在微信内的搜索展示情况。
+```plaintext
+miniprogram（项目根目录，存小程序代码及资源）
+├──.vscode（VS Code配置，助开发调试）
+├── components（存自定义组件，提高复用率）
+├── dist（存构建打包后文件，初始或为空）
+├── doc（存项目相关文档）
+├── image（存项目图片资源）
+├── pages（存小程序页面代码，含逻辑、配置、结构、样式文件 ）
+├── typings（存类型声明文件，用于类型检查等）
+└── utils（存通用工具函数 ）
+├──.gitignore（Git 忽略文件，指定不跟踪的文件或目录）
+├── app.js（小程序入口，定义全局逻辑、生命周期函数、全局数据和方法）
+├── app.json（小程序全局配置，设页面路径、窗口表现等）
+├── jsconfig.json（配置 JavaScript 语言服务，如智能提示、代码检查）
+├── project.config.json（项目配置，记开发工具中配置信息）
+├── project.private.config.json（存私有项目配置，如本地调试特殊配置）
+├── README.md（项目说明文档，介绍功能、背景、用法等）
+└── sitemap.json（配置小程序及页面索引，控微信内搜索展示）
+```
 
 
 ## 3.安装教程
@@ -72,7 +69,7 @@ const YCBluetoothPlugin = requirePlugin("YCBluetooth-plugin");
 
 ```js
 function initBluetooth(callback); 	 // 原始连接，没有杰理认证，不支持表盘市场
-function init(callback);			// 新增杰理认证，支持杰理表盘
+function init(callback);			// 新增杰理认证，支持杰理表盘（搜索连接方式必须使用 --> 三、表盘市场 -->提供的API）
 ```
 
 ### 参数：
@@ -130,7 +127,17 @@ function startSearchDevice(callback);
 
 ```js
 startSearchDevice( function (devices) {
-    // 搜索到的设备列表
+    // 搜索到的设备列表 -> BlueToothDevice[] 
+    if(devices.length > 0){
+       	console.log('当前蓝牙设备的信号强度（单位 dBm）:', device[0].RSSI);
+        console.log('当前蓝牙设备的广播数据段中的 ManufacturerData 数据段:', device[0].advertisData);
+        console.log('当前蓝牙设备的广播数据段中的 ServiceUUIDs 数据段:', device[0].advertisServiceUUIDs);
+        console.log('当前蓝牙设备是否可连接（ Android 8.0 以下不支持返回该值 ）:', device[0].connectable);
+        console.log('蓝牙设备 id:', device[0].deviceId);
+        console.log('当前蓝牙设备的广播数据段中的 LocalName 数据段:', device[0].localName);
+        console.log('蓝牙设备名称，某些设备可能没有:', device[0].name);
+        console.log('当前蓝牙设备的广播数据段中的 ServiceData 数据段:', device[0].serviceData);
+    }
 });
 ```
 
@@ -170,7 +177,13 @@ function connectDevice(deviceId, callBack);
 ```js
 // 连接设备
 connectDevice(deviceId, function (isConnected, res) {
-  // 是否连接成功，如果连接失败，原因在res中
+  // 是否连接 isConnected : true->成功  false->失败
+  // 失败信息 res
+    if(isConnected){
+        console.log("连接成功")
+    } else{
+        console.log("连接失败：" + res)
+    }
 });
 ```
 
@@ -192,8 +205,13 @@ function disconnectDevice(deviceId, callback);
 
 ```js
 disconnectDevice(deviceID, (isDisconnected, msg) => {
-    // 是否断开连接
-    // msg中的是原因
+  // 是否断开 isDisconnected : true->成功  false->失败
+  // 失败信息 res
+    if(isConnected){
+        console.log("断开成功")
+    } else{
+        console.log("断开失败：" + res)
+    }
 });
 ```
 
@@ -334,7 +352,7 @@ function queryDeviceMcu(completion);
 
 ```js
  queryDeviceMcu(function (state, response) {
-    printLog('设备平台' + response)
+    console.log('设备平台' + response)
   });
 ```
 
@@ -357,7 +375,7 @@ function queryDevcieSupportFunction();
 
 ```js
 queryDevcieSupportFunction(function (state, response) {
-    printLog('功能列表' + response)
+    console.log('功能列表' + response)
   });
 ```
 
@@ -776,7 +794,7 @@ function queryDeviceAlarm(completion);
 #### 使用示例
 
 ```js
-queryDeviceAlarm(function (state, response) {
+queryDeviceAlarm(function (state, res) {
   if (state == succeed) {
      // 查询到闹钟
      // 循环获取闹钟数据
@@ -792,7 +810,9 @@ queryDeviceAlarm(function (state, response) {
        }
      ]
      */
-  }  
+  } else {
+      console.log("查询失败：" + res)
+  } 
 });
 ```
 
@@ -1529,7 +1549,7 @@ function queryDeviceHealthData(dataType, completion);
 ### API
 
 ```js
-function deleteDeviceHealthData(dataType, completion);
+function deleteDeviceHealthData(dataType, callback);
 ```
 
 ### 参数
@@ -1550,8 +1570,12 @@ function deleteDeviceHealthData(dataType, completion);
 
 ```js
   // 删除步数
-  deleteDeviceHealthData(deleteHealthDataStep, function (state, response) {
-      
+  deleteDeviceHealthData(deleteHealthDataStep, function (isdel, res) {
+      if (isdel) {
+          console.log("删除成功")
+      } else {
+          console.log("删除失败")
+      }
   });
 ```
 
@@ -1688,7 +1712,11 @@ function findDevice(remindCount, remindInterval, completion);
 
 ```js
 findDevice(5, 1, (state, res) => {
- 
+   if (state == succeed) {
+       console.log("查询设备"+res)
+   } else {
+       console.log("查询设备"+res)
+   }
 })
 ```
 
@@ -1715,7 +1743,11 @@ function deviceBloodPressureCalibration(systolicBloodPressure, diastolicBloodPre
 ```js
 // 校准值 115/75
 deviceBloodPressureCalibration(115, 75, (state, res) => {
-
+   if (state == succeed) {
+       console.log("血压校准"+res)
+   } else {
+       console.log("血压校准"+res)
+   }
 })
 ```
 
@@ -1767,12 +1799,20 @@ function sendDeviceTomorrowWeatherData(
 ```js
 // 今天 实时22度, 19~20度 晴天
 sendDeviceWeatherData( 19, 20, 22, weatherTypeSunny, (state, res) => {
-		
+    if (state == succeed) {
+       console.log("设置天气"+res)
+   } else {
+       console.log("设置天气"+res)
+   }
 })
 
 // 明天 实时15度, 12~17度 雨天
 sendDeviceTomorrowWeatherData( 12, 17, 15, weatherTypeRain, (state, res) => {
-		
+    if (state == succeed) {
+       console.log("设置天气"+res)
+   } else {
+       console.log("设置天气"+res)
+   }
 })
 
 ```
@@ -1804,12 +1844,16 @@ function realTimeDataUplod(isEnable, dataType, completion);
 ```js
 // 开启步数上传
 realTimeDataUplod(true, realStepDataUpload, (state, res) => {
-		
+    if(state == succeed){
+        console.log("开启步数上传"+res)
+    }
 })
 
 // 关闭步数上传
 realTimeDataUplod(false, realStepDataUpload, (state, res) => {
-		
+    if(state == succeed){
+        console.log("关闭步数上传"+res)
+    }
 })
 ```
 
@@ -1840,12 +1884,12 @@ function receiveRealTimeData(completion);
 ```js
 receiveRealTimeData(function(realTimeDataType, res){    
 	
-		// 步数
+	// 步数
 	if (realTimeDataType == receivedRealTimeStep) {
-			
+        console.log("实时步数："+res)
 	// 心率
 	} else if (realTimeDataType == receivedRealTimeHeartRate) {
-		
+        console.log("实时心率"+res)
 	}
 }) 
 ```
@@ -1871,12 +1915,20 @@ function deviceSystemOperator(mode, completion);
 ```js
 // 关机
 deviceSystemOperator(1, (state, res) => {
-		
+    if (state == succeed) {
+       console.log("操作成功"+res)
+   } else {
+       console.log("操作失败"+res)
+   }
 })
 
 // 复位重启
 deviceSystemOperator(3, (state, res) => {
-		
+    if (state == succeed) {
+       console.log("操作成功"+res)
+   } else {
+       console.log("操作失败"+res)
+   }
 })
 ```
 
@@ -1910,12 +1962,20 @@ function controlSport(isEnable, sportType, completion);
 ```js
 // 开始运动
 controlSport(true, 0x01, (state, res) => {
-
+  if (state == succeed) {
+       console.log("开始运动"+res)
+   } else {
+       console.log("开始运动"+res)
+   }
 })
 
 // 结束运动
 controlSport(false, 0x01, (state, res) => {
-		
+    if (state == succeed) {
+       console.log("结束运动"+res)
+   } else {
+       console.log("结束运动"+res)
+   }
 })
 ```
 
@@ -1927,14 +1987,12 @@ controlSport(false, 0x01, (state, res) => {
 receiveRealTimeData(function(realTimeDataType, res){    
 	
 	if (realTimeDataType == receivedRealTimeStep) {
-			
-			// 运动中的 步数 距离 卡路里 （旧设备）
-			
+        // 运动中的 步数 距离 卡路里 （旧设备）
+        console.log("实时步数"+JSON.stringify(res))			
 	} else if (realTimeDataType == receivedRealTimeHeartRate) {
-			// 运动过程中的心率	 (旧设备)
-	
+        // 运动过程中的心率	 (旧设备)
+		console.log("实时心率"+JSON.stringify(res))	
 	} else if () {
-
 		// 新设备： 时间 ，心率 ，步数，距离，卡路里
 		// startTimeStamp, heartRate, modeStep,  modeDistance, modeCalories
 	}
@@ -1968,6 +2026,11 @@ function deviceBloodGlucoseCalibratioin(bloodGlucoseIntegral, bloodGlucoseFracti
 ```js
 // 校准值 4.9 餐前
 deviceBloodGlucoseCalibratioin(4, 9, 0, (state, res) => {
+    if (state == succeed) {
+       console.log("血糖校准成功："+res)
+   } else {
+       console.log("血糖校准失败："+res)
+   }
 })
 ```
 
@@ -2001,12 +2064,18 @@ function waveDataUploadControl(state, dataType, completion);
 
 ```js
 // 关闭PPG上传
-waveDataUploadControl(waveUploadStateOff, waveUploadDataTypePPG, (state, res) => {}
+waveDataUploadControl(waveUploadStateOff, waveUploadDataTypePPG, (state, res) => {
+    if (state == succeed) {
+       console.log("ppg上传成功："+res)
+   } else {
+       console.log("ppg上传失败："+res)
+   }
+}
 
 // 开启PPG上传
 receiveRealTimeData(function(realTimeDataType, res){    
 	if (realTimeDataType == receivedRealTimePPG) {
-  
+  	console.log("实时PPG："+res)
   }
 }
 waveDataUploadControl(waveUploadStateUploadWithOutSerialnumber, waveUploadDataTypePPG, (state, res) => {}
@@ -2034,6 +2103,11 @@ function deviceUricAcidCalibratioin(bloodGlucoseIntegral, bloodGlucoseFractional
 ```js
 // 校准值 179 餐前
 deviceUricAcidCalibratioin(179, (state, res) => {
+    if (state == succeed) {
+       console.log("尿酸校准成功："+res)
+   } else {
+       console.log("尿酸校准失败："+res)
+   }
 })
 ```
 
@@ -2064,6 +2138,11 @@ function deviceBloodFatCalibratioin(bloodGlucoseIntegral, bloodGlucoseFractional
 ```js
 // 校准值 4.9 餐前
 deviceBloodGlucoseCalibratioin(4, 9, 0, (state, res) => {
+    if (state == succeed) {
+       console.log("血脂校准成功："+res)
+   } else {
+       console.log("血脂校准失败："+res)
+   }
 })
 ```
 
@@ -2188,8 +2267,13 @@ function queryCollectDataCount(dataType, completion);
 ```js
 appControlAPI.queryCollectDataCount( queryHealthDataECG ,(state, res) =>  {
     // 获取ECG数据总数
-    // state  状态
+    // state  状态 0 -> 成功   1 -> 失败
     // res    数据
+    if(state == succeed){
+        console.log("获取ECG总数成功："+res)
+    } esle {
+        console.log("获取失败："+res)
+    }
 })
 ```
 
@@ -2218,8 +2302,13 @@ function queryCollectIndexDataInfo(dataType,index,uploadEnable, completion);
 ```js
 appControlAPI.queryCollectIndexDataInfo(queryHealthDataECG,index,false,(state,res)=>{
     // 根据索引获取一条ECG数据，获取所有可以使用循环
-    // state  状态
-    // res    数据
+    // state  状态 0 -> 成功   1 -> 失败
+    // res    数据 []
+    if (state == succeed){
+        console.log("获取成功：" + res)
+    } else {
+        console.log("获取失败：" + res)
+    }
 })
 ```
 
@@ -2246,9 +2335,14 @@ function deleteCollectIndexData(dataType,index, completion);
 appControlAPI.deleteCollectIndexData(queryHealthDataECG, this.data.ecgCount-1 ,(state,res)=>{
       // this.data.ecgCount-1  索引值 
       // 使用 queryCollectDataCount 获取ecgCount
-      // state  状态
+      // state  状态 0 -> 成功   1 -> 失败
       // res    数据
-    })
+    if (state == succeed) {
+        console.log("删除成功：" + res)
+    } else {
+        console.log("删除失败：" + res)
+    }
+})
 ```
 
 ## 7.4 根据时间戳获取ECG数据（不建议）
@@ -2281,8 +2375,13 @@ appControlAPI.queryCollectStampDataTimeInfo(queryHealthDataECG,this.data.ecgList
     // 先使用 queryCollectIndexDataInfo 获取this.data.ecgList
     // inde 为 this.data.ecgList 的长度-1
     // false 不上报
-    // state  状态
+    // state  状态 0 -> 成功   1 -> 失败
     // res    数据
+    if (state == succeed){
+        console.log("获取成功：" + res)
+    } else {
+        console.log("获取失败：" + res)
+    }
 })
 ```
 
@@ -2313,8 +2412,13 @@ appControlAPI.deleteCollectTimeStampData(queryHealthDataECG, this.data.ecgList[i
     // 先使用 queryCollectIndexDataInfo 获取this.data.ecgList
     // index 索引
     // false 不上报
-    // state  状态
+    // state  状态 0 -> 成功   1 -> 失败
     // res    数据
+    if (state == succeed){
+        console.log("删除成功：" + res)
+    } else {
+        console.log("删除失败：" + res)
+    }
 })
 ```
 
@@ -2495,7 +2599,8 @@ function queryElectricityInformation(dataType, cmd, completion)
 ```js
 appControlAPI.queryElectricityInformation(queryElectricityInformationKey, peripheralParamCmd1, (state, res) =>  {
    	// state 状态： 0 --> 成功  1 --> 失败
-   	// res 返回信息： res.info = {
+   	// res 返回信息： 
+    res.info = {
           count: count,
           key: key,
           lowPowerShutdown: lowPowerShutdown,			// 低电关机
@@ -2534,7 +2639,8 @@ function queryDeviceStatus(dataType, cmd, deviceId, completion)
 appControlAPI.queryDeviceStatus(queryDeviceStatusKey, peripheralParamCmd2, deviceId1, (state, res) =>  {
     // deviceId1 --> 助眠    deviceId2 --> 按摩
    	// state 状态： 0 --> 成功  1 --> 失败
-   	// res 返回信息： res.info = {
+   	// res 返回信息： 
+    res.info = {
           count: count,
           key: key,
           deviceId: deviceId,			// 设备ID
@@ -2573,7 +2679,8 @@ function queryDeviceGearPosition(dataType, cmd, deviceId, completion)
 appControlAPI.queryDeviceGearPosition(queryDeviceGearPositionKey, peripheralParamCmd1, deviceId1, (state, res) =>  {
     // deviceId1 --> 助眠    deviceId2 --> 按摩
    	// state 状态： 0 --> 成功  1 --> 失败
-   	// res 返回信息： res.info = {
+   	// res 返回信息： 
+    res.info = {
           count: count,
           key: key,
           deviceId: deviceId,			   // 设备ID

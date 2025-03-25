@@ -271,7 +271,6 @@ stopMeasureHr(){
     var that = this
     alertUtil.handleToast("命令执行中", "loading", 0)
     appControlAPI.deviceSystemOperator(system, (state, res) => {
-      util.printLog("111111111", res)
       if (state == 0) {
         that.setData({
           canvasText: that.data.canvasText + "\n设置系统操作：success"
