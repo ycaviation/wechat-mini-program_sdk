@@ -1,0 +1,34 @@
+<scroll-view type="list" scroll-y style="height: 100%;">
+  <grid-view class="grid" type="aligned" cross-axis-count="3">
+    <view wx:for="{{list}}" wx:for-item="item" class="grid-item"  data-index="{{index}}" >
+      <view class="item-big">
+      <image class="item-image" src="{{item.imgName}}"></image>
+      <image class="icon-delete" style="margin-top:auto;margin-left:auto;" src="/image/icon_delete.png" hidden="{{!item.added}}" bindtap="deleteWatch" data-index="{{index}}"></image>
+
+      <image class="icon-select" style="margin-top:auto;margin-left:auto;" src="/image/icon_choose.png" hidden="{{!item.active}}"></image>
+    </view>
+      <view class="item-title">{{item.name}}</view>
+      <button class="item-btn" 
+        data-index="{{index}}" 
+        bindtap="onInstall" 
+        style="{{item.added ? 'background-color: #ccc; cursor: not-allowed;' : ''}}">
+  {{item.added ? "切换" : "下载"}}
+</button>
+
+    </view>
+  </grid-view>
+
+  <!-- <image src="{{item.imgName}}"></image> -->
+</scroll-view>
+
+<view class="modal-mask" wx:if="{{showModal}}"></view>
+<view class='modal' wx:if="{{showModal}}">
+<!-- 遮罩层 -->
+  <!-- modal弹窗-->
+    <view class='modal-content'>
+      <scroll-view scroll-y class='main-content'>
+        <text>{{modalTitle}}</text>
+        <progress percent="{{progress}}"></progress>
+      </scroll-view>
+    </view>
+</view>

@@ -10,7 +10,13 @@
     <i-cell title="读取设备信息" is-link url="/pages/cmdView/read/readView"></i-cell>
     <i-cell title="设置设备" is-link url="/pages/cmdView/wirte/writeView"></i-cell>
     <i-cell title="同步删除健康数据" is-link url="/pages/cmdView/sync/syncView"></i-cell>
+    <i-cell title="获取实时健康数据" is-link url="/pages/cmdView/realTime/realTime"></i-cell>
     <i-cell title="APP控制" is-link url="/pages/cmdView/appSet/appSet"></i-cell>
+    <i-cell title="ECG" is-link url="/pages/cmdView/ecg/ecg"></i-cell>
+    <i-cell title="助眠" is-link url="/pages/cmdView/sleepAid/sleepAid"></i-cell>
+    <i-cell title="按摩" is-link url="/pages/cmdView/massage/massage"></i-cell>
+    <i-cell title="登录" is-link url="/pages/cmdView/login/login"></i-cell>
+    <i-cell title="表盘" is-link url="/pages/cmdView/dial/dial" wx:if="{{isJL}}"></i-cell>
   </i-cell-group>
 </view>
 <view class="foot">

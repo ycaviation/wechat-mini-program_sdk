@@ -1,0 +1,19 @@
+<!--pages/cmdView/ecg/ecg.wxml-->
+<import src="../../template/commonHeader.wxml" />
+<template is="common_header" data="{{canvasText}}" />
+<!-- 列表 -->
+<view style="margin-top: 600rpx;">
+    <i-panel title="--ECG模块--">
+    <i-cell-group>
+      <i-cell title="开始采集ECG数据"  bindtap="startECG"></i-cell>
+      <i-cell title="本地历史采集数据的查询数量"  bindtap="queryEcgCount"></i-cell>
+      <i-cell title="通过索引号获取历史采集数据"  bindtap="queryEcgList"></i-cell>
+      <i-cell title="通过时间戳查询"  bindtap="queryEcgForTimeStamp"></i-cell>
+      <i-cell title="按索引删除健康数据"  bindtap="deleteEcgForIndex"></i-cell>
+      <i-cell title="按时间戳删除健康数据"  bindtap="deleteEcgForTimeStamp"></i-cell>
+    </i-cell-group>
+  </i-panel>
+</view>
+<!-- 没有搜索到给提示 -->
+<import src="../../template/alertTemplate.wxml" />
+<template is="comm_alert" />

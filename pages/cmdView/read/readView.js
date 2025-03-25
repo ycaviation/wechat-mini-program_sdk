@@ -73,6 +73,19 @@ Page({
 				canvasText: that.data.canvasText + "\rdeviceMcu: " + JSON.stringify(response)
 			})
 		});
+  },
+  	/**
+	 * 获取设备型号
+	 */
+	queryDevcieModel() {
+		var that = this
+		handleToast("查询设备型号信息", "loading", 0)
+		queryAPI.queryDevcieModel(function (state, response) {
+			closeToast()
+			that.setData({
+				canvasText: that.data.canvasText + "\r设备型号: " + JSON.stringify(response)
+			})
+		});
 	},
 	/**
 	 * 获取实时温度

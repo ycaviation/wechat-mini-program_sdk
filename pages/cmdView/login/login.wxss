@@ -1,0 +1,6 @@
+/* pages/cmdView/login/login.wxss */
+.loginBtn{
+  width: 80%;
+  background-color: rgb(123, 233, 123);
+  margin: 10% auto;
+}

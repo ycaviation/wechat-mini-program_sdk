@@ -21,6 +21,7 @@ const {
   queryHealthDataBloodPressure,
   queryHealthDataCombinedData,
   queryHealthDataInvasiveMeasurement,
+  queryHealthDataHistoryBody,
 
   replyHealthDataStep,
   replyHealthDataSleep,
@@ -158,6 +159,56 @@ Page({
 
     })
   },
+
+  // mark: 同步hrv数据
+  syncHrv() {
+    var that = this
+    handleToast("命令发送中……", "loading", 0)
+    // 同步血压
+    healthDataAPI.queryDeviceHealthData(queryHealthDataCombinedData, function (state, response) {
+      if (state != succeed &&
+        state != noRecord) {
+        return
+      }
+      that.setData({
+        canvasText: that.data.canvasText + "\n同步的hrv数据:" + JSON.stringify(response)
+      })
+      // healthDataAPI.deleteDeviceHealthData(deleteHealthDataBloodPressure, function (state, response) {
+      //   // util.printLog('删除血压' + state)
+      //   that.setData({
+      //     canvasText: that.data.canvasText + "\r删除血压:" + JSON.stringify(state)
+      //   })
+      // })
+      closeToast()
+
+    })
+  },
+
+    // mark: 同步压力数据
+    syncPressure() {
+      var that = this
+      handleToast("命令发送中……", "loading", 0)
+      // 同步压力
+      healthDataAPI.queryDeviceHealthData(queryHealthDataHistoryBody, function (state, response) {
+        if (state != succeed &&
+          state != noRecord) {
+          return
+        }
+        that.setData({
+          canvasText: that.data.canvasText + "\n同步的数据:" + JSON.stringify(response)
+        })
+        healthDataAPI.deleteDeviceHealthData(deleteHealthDataBloodPressure, function (state, response) {
+          // util.printLog('删除血压' + state)
+          that.setData({
+            canvasText: that.data.canvasText + "\r删除血压:" + JSON.stringify(state)
+          })
+        })
+        closeToast()
+  
+      })
+    },
+
+
   // mark: 同步有创测量数据(血脂/尿酸)
   syncInvasive() {
     var that = this

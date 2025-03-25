@@ -18,6 +18,7 @@ const {
   realHeartRateDataUpload,
   realBloodOxygenUpload,
   realBloodPressureUpload,
+  realHrvUpload,
 
   // MARK: - 实时数据上传类型
 
@@ -39,15 +40,13 @@ const {
   receivedRealTimeECG,
   receivedRealTimeMonitoringMode,
 
+  // 手环返回 APP 启动单次测量结果
+  measureStatus,
+  measureECGStatus,
 
   // MARK: - 天气类型
-  weatherTypeUnknow,
   weatherTypeSunny,
-  weatherTypeCloudy,
-  weatherTypeWind,
-  weatherTypeRain,
-  weatherTypeSnow,
-  weatherTypeFoggy,
+
 
   // MARK: - 血糖校准模式
   bloodGlucoseCalibrationModeBeforeMeal,
@@ -63,6 +62,17 @@ const {
   waveUploadDataTypeMultiAxisSensor,
   waveUploadDataTypeAmbientLight,
 
+    // 测量控制
+    queryHealthDataInvasiveMeasurement,
+    stop,
+    start,
+    continuous,
+    // 功能类型
+    measureHrData,
+
+    // 心电指令key
+    electrodeKey,
+
 } = require("../../../utils/constant")
 
 Page({
@@ -74,8 +84,33 @@ Page({
     canvasText: "接收到设备信息："
   },
   onLoad() {
-    this.getRealSport()
+    // this.getRealSport()
   },
+
+  /**
+   * 获取实时数据
+   */
+  queryRealTimeHealthData() {
+    alertUtil.handleToast("命令执行中", "loading", 0)
+    var that = this
+    appControlAPI.receiveRealTimeData(function (realTimeDataType, res) {
+     if (realTimeDataType == receivedRealTimeHeartRate){
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n实时心率：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      } else if (realTimeDataType == measureStatus){
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n单次测量结果：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      }
+    })
+  },
+
+
   // mark:-
   // mark : 寻找手环
   findDevice() {
@@ -194,6 +229,42 @@ Page({
     })
   },
 
+  /**
+ * 开始测量心率
+ */
+startMeasureHr(){
+  appControlAPI.measureHealthData(queryHealthDataInvasiveMeasurement, start, measureHrData,(state,res)=>{
+    if (state == succeed) {
+      this.setData({
+        canvasText: this.data.canvasText + "\n返回数据："+ JSON.stringify(res),
+      })
+      this.queryRealTimeHealthData();
+    } else{
+      this.setData({
+        canvasText: this.data.canvasText + "\n返回数据："+ JSON.stringify(res),
+      })
+    }
+    alertUtil.closeToast()
+  })
+},
+/**
+ *手动停止测量心率
+ */
+stopMeasureHr(){
+  appControlAPI.measureHealthData(queryHealthDataInvasiveMeasurement,stop,measureHrData,(state,res)=>{
+    if (state == succeed) {
+      this.setData({
+        canvasText: this.data.canvasText + "\n返回数据："+ JSON.stringify(res),
+      })
+    } else{
+      this.setData({
+        canvasText: this.data.canvasText + "\n返回数据："+ JSON.stringify(res),
+      })
+    }
+    alertUtil.closeToast()
+  })
+},
+
   systemOperator(e) {
     util.printLog("111", e.currentTarget.dataset)
     var system = e.currentTarget.dataset.system
@@ -246,11 +317,31 @@ Page({
           canvasText: that.data.canvasText + "\n实时步数：" + JSON.stringify(res)
         })
         alertUtil.closeToast()
+      } else if (realTimeDataType == receivedRealTimeHeartRate){
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n实时心率：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
       }
     })
     util.printLog('========dataTyep ' + realStepDataUpload)
     appControlAPI.realTimeDataUplod(true, realStepDataUpload, (state, res) => {
+      if(state == succeed){
+        that.setData({
+          canvasText: that.data.canvasText + "\n开启实时获取步数：success" 
+        })
+        alertUtil.closeToast()
+      }
+    })
 
+    appControlAPI.realTimeDataUplod(true, realTimeDataTypeHeartRate, (state, res) => {
+      if(state == succeed){
+        that.setData({
+          canvasText: that.data.canvasText + "\n开启实时获取心率：success" 
+        })
+        alertUtil.closeToast()
+      }
     })
   },
 
@@ -306,6 +397,162 @@ Page({
         })
       }
       alertUtil.closeToast()
+    })
+
+  },
+  // 开启血压测试
+  bloodPressureMeasureStart(){
+    appControlAPI.receiveRealTimeData( (realTimeDataType, res) => {
+      if (realTimeDataType == receivedRealTimeBloodPressure) {
+        util.printLog(JSON.stringify(res))
+        this.setData({
+          canvasText: this.data.canvasText + "\n实时血压：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      } else if (realTimeDataType == electrodeKey){
+        this.setData({
+          canvasText: this.data.canvasText + "\n佩戴状态：" + JSON.stringify(res)
+        })
+      }
+    })
+    appControlAPI.bloodPressureMeasureController( continuous, (status,res)=>{
+      console.log("状态",status);
+      console.log("结果",res);
+    })
+  },
+  // 关闭血压测试
+  bloodPressureMeasureStop(){
+    appControlAPI.bloodPressureMeasureController( 0x00, (status,res)=>{
+      console.log("状态",status);
+      console.log("结果",res);
+    })
+  },
+  // 开启ECG上传
+  uploadECGDataStart(){
+    alertUtil.handleToast("命令执行中", "loading", 0)
+    appControlAPI.receiveRealTimeData( (realTimeDataType, res) => {
+      if (realTimeDataType == receivedRealTimeECG) {
+        util.printLog(JSON.stringify(res))
+        this.setData({
+          canvasText: this.data.canvasText + "\n实时ECG：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      }
+    })
+
+    appControlAPI.waveDataUploadControl(waveUploadStateUploadWithOutSerialnumber, waveUploadDataTypeECG, (state, res) => {
+      if (state == 0) {
+        this.setData({
+          canvasText: this.data.canvasText + "\n开启ECG上传：success"
+        })
+      } else {
+        this.setData({
+          canvasText: this.data.canvasText + "\n开启ECG上传：fail"
+        })
+      }
+      alertUtil.closeToast()
+    })
+  },
+  // 关闭ECG上传
+  uploadECGDataStop(){
+    alertUtil.handleToast("命令执行中", "loading", 0)
+    appControlAPI.waveDataUploadControl(waveUploadStateOff, waveUploadDataTypeECG, (state, res) => {
+
+      if (state == 0) {
+        this.setData({
+          canvasText: this.data.canvasText + "\n关闭ECG上传：success"
+        })
+      } else {
+        this.setData({
+          canvasText: this.data.canvasText + "\n关闭ECG上传：fail"
+        })
+      }
+      alertUtil.closeToast()
+    })
+  },
+  // 开始测量ECG
+  startECG(){
+
+    // 开启血压监测
+    appControlAPI.bloodPressureMeasureController( continuous, (status,res)=>{
+      if(status == succeed){
+        this.setData({
+          canvasText: this.data.canvasText + "\n开启血压监测：success"
+        })
+        // 开启实时ECG上传
+          appControlAPI.waveDataUploadControl(waveUploadStateUploadWithOutSerialnumber, waveUploadDataTypeECG, (state, res) => {
+            if (state == 0) {
+              this.setData({
+                canvasText: this.data.canvasText + "\n开启ECG上传：success"
+              })
+              // 开启实时获取血压数据
+              appControlAPI.realTimeDataUplod(true, realBloodPressureUpload, (state, res) => {
+                if (state == succeed) {
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n开启实时获取血压：success"
+                  })
+                } else {
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n开启实时获取血压：fail"
+                  })
+                }
+              })
+              // 开启实时获取hrv数据
+              appControlAPI.realTimeDataUplod(true, realHrvUpload, (state, res) => {
+                if (state == succeed) {
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n开启实时获取hrv：success"
+                  })
+                } else {
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n开启实时获取hrv：fail"
+                  })
+                }
+              })
+              // 监听血压、ECG数据、PPG数据
+              appControlAPI.receiveRealTimeData( (realTimeDataType, res) => {
+                if (realTimeDataType == receivedRealTimeECG) {
+                  util.printLog(JSON.stringify(res))
+                  // this.setData({
+                  //   canvasText: this.data.canvasText + "\n实时ECG：" + JSON.stringify(res)
+                  // })
+                } else if (realTimeDataType == receivedRealTimeBloodPressure){
+                  // util.printLog(JSON.stringify(res))
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n实时血压：" + JSON.stringify(res)
+                  })
+                } else if (realTimeDataType == receivedRealTimePPG) {
+                  // util.printLog(JSON.stringify(res))
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n实时PPG：" + JSON.stringify(res)
+                  })
+                } else if (realTimeDataType == measureECGStatus){
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n测量ECG结束：" + JSON.stringify(res)
+                  })
+                }
+              })
+              // 开启PPG上传
+              appControlAPI.waveDataUploadControl(waveUploadStateUploadWithOutSerialnumber, waveUploadDataTypePPG, (state, res) => {
+                if (state == succeed) {
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n开启PPG上传：success"
+                  })
+                } else {
+                  this.setData({
+                    canvasText: this.data.canvasText + "\n开启PPG上传：fail"
+                  })
+                }
+                alertUtil.closeToast()
+              })
+            } else {
+              this.setData({
+                canvasText: this.data.canvasText + "\n开启ECG上传：fail"
+              })
+            }
+            alertUtil.closeToast()
+          })
+        }
     })
 
   },

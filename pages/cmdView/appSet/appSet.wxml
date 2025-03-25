@@ -5,14 +5,29 @@
 <view style="margin-top: 600rpx;">
 
 
-  <i-panel title="实时数据上传">
+  <i-panel title="--实时数据上传--">
     <i-cell-group>
       <i-cell title="开启血压数据实时上传" bindtap="realTimeBloodPressureUplod" data-flag="true"></i-cell>
-      <i-cell title="关闭血压数据实时上传" bindtap="realTimeBloodPressureUplod" data-flag="false"></i-cell>、
+      <i-cell title="关闭血压数据实时上传" bindtap="realTimeBloodPressureUplod" data-flag="false"></i-cell>
     </i-cell-group>
   </i-panel>
 
-  <i-panel title="设备系统操作">
+  <i-panel title="--血压监测--">
+    <i-cell-group>
+      <i-cell title="开启ECG测量" bindtap="startECG" ></i-cell>
+      <i-cell title="开启血压监测" bindtap="bloodPressureMeasureStart" ></i-cell>
+      <i-cell title="关闭血压监测" bindtap="bloodPressureMeasureStop" ></i-cell>
+    </i-cell-group>
+  </i-panel>
+
+  <i-panel title="--启动测量控制--">
+    <i-cell-group>
+      <i-cell title="单次测量心率"  bindtap="startMeasureHr"></i-cell>
+      <i-cell title="停止测量心率"  bindtap="stopMeasureHr"></i-cell>
+    </i-cell-group>
+  </i-panel>
+
+  <i-panel title="--设备系统操作--">
     <i-cell-group>
       <i-cell title="关机" data-system="01" bindtap="systemOperator"></i-cell>
       <i-cell title="运输模式" data-system="02" bindtap="systemOperator"></i-cell>
@@ -31,6 +46,8 @@
   <i-cell-group>
     <i-cell title="开启PPG上传" bindtap="uploadPPGDataOn"></i-cell> 
     <i-cell title="关闭PPG上传" bindtap="uploadPPGDataOff"></i-cell>
+    <i-cell title="开启ECG上传" bindtap="uploadECGDataStart"></i-cell> 
+    <i-cell title="关闭ECG上传" bindtap="uploadECGDataStop"></i-cell>
   </i-cell-group>
 
 

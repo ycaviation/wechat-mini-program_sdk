@@ -8,6 +8,8 @@
     <i-cell title="同步睡眠"  bindtap="syncSleep"></i-cell>
     <i-cell title="同步心率"  bindtap="syncheaderLine"></i-cell>
     <i-cell title="同步血压"  bindtap="syncBloodPressure"></i-cell>
+    <i-cell title="同步hrv"  bindtap="syncHrv"></i-cell>
+    <i-cell title="同步压力"  bindtap="syncPressure"></i-cell>
     <i-cell title="同步组合数据" bindtap="queryDeviceHealthData"></i-cell>
     <i-cell title="同步有创综合数据" bindtap="syncInvasive"></i-cell>
 </i-cell-group>

@@ -31,10 +31,19 @@ Page({
   },
   // mark : 页面下拉刷新事件
   onPullDownRefresh(){
+    wx.showLoading({
+      title: '正在刷新...',
+  });
    this.onLoad()
-   wx.stopPullDownRefresh({
-     success: (res) => {},
-   })
+
+    setTimeout(() => {
+      wx.hideLoading(); // 隐藏刷新提示框
+      wx.showToast({
+          title: '刷新成功',
+          icon: 'success',
+      });
+      wx.stopPullDownRefresh(); // 停止下拉刷新
+  }, 2000);
   },
   onLoad() {
     var that = this
@@ -150,6 +159,7 @@ Page({
     const ds = e.currentTarget.dataset
     const deviceId = ds.deviceId
     const name = ds.name
+    console.log("传递的参数e",e);
 
     util.printLog("------------点击连接" + deviceId  + ", " + JSON.stringify(e))
 

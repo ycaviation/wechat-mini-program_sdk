@@ -1,0 +1,34 @@
+<!--pages/cmdView/realTime/realTime.wxml-->
+<import src="../../template/commonHeader.wxml" />
+<template is="common_header" data="{{canvasText}}" />
+<!-- 列表 -->
+<view style="margin-top: 600rpx;">
+  <i-panel title="--实时健康数据--">
+    <i-cell-group>
+      <i-cell title="开启实时获取步数" bindtap="startQueryStep"> </i-cell>
+      <i-cell title="关闭实时获取步数" bindtap="stopQueryStep"> </i-cell>
+      <i-cell title="开启实时获取心率" bindtap="startQueryHeartRate"> </i-cell>
+      <i-cell title="关闭实时获取心率" bindtap="stopQueryHeartRate"> </i-cell>
+      <i-cell title="开启实时获取hrv" bindtap="startQueryHrv"> </i-cell>
+      <i-cell title="关闭实时获取hrv" bindtap="stopQueryHrv"> </i-cell>
+      <i-cell > </i-cell>
+    </i-cell-group>
+  </i-panel>
+
+  <i-panel title="--启动测量控制--">
+    <i-cell-group>
+      <i-cell title="获取设备支持功能"  bindtap="queryDevcieSupport"></i-cell>
+      <i-cell title="单次测量心率"  bindtap="startMeasureHr"></i-cell>
+      <i-cell title="停止测量心率"  bindtap="stopMeasureHr"></i-cell>
+      <i-cell title="单次测量hrv"  bindtap="startMeasureHrv"></i-cell>
+      <i-cell title="停止测量hrv"  bindtap="stopMeasureHrv"></i-cell>
+      <i-cell title="单次测量血压"  bindtap="startMeasureBloodPressure"></i-cell>
+      <i-cell title="停止测量血压"  bindtap="stopMeasureBloodPressure"></i-cell>
+      <i-cell title="单次测量压力"  bindtap="startMeasurePressure"></i-cell>
+      <i-cell title="停止测量压力"  bindtap="stopMeasurePressure"></i-cell>
+    </i-cell-group>
+  </i-panel>
+</view>
+<!-- 没有搜索到给提示 -->
+<import src="../../template/alertTemplate.wxml" />
+<template is="comm_alert" />

@@ -1,19 +1,25 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/cmdView/dial/dial",
     "pages/bleList/bleList",
+    "pages/cmdView/scan/scan",
+    "pages/cmdView/login/login",
     "pages/cmdView/read/readView",
     "pages/cmdView/wirte/writeView",
     "pages/cmdView/sync/syncView",
-    "pages/cmdView/appSet/appSet"
+    "pages/cmdView/appSet/appSet",
+    "pages/cmdView/ecg/ecg",
+    "pages/cmdView/massage/massage",
+    "pages/cmdView/sleepAid/sleepAid",
+    "pages/cmdView/realTime/realTime"
   ],
   "window": {
     "navigationBarTitleText": "smartHealth wecharSDK Demo"
   },
   "plugins": {
-    
     "hello-plugin": {
-      "version": "1.0.11",
+      "version": "dev",
       "provider": "wxe1e0a9838f57e796"
     }
   },

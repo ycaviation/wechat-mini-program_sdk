@@ -17,6 +17,8 @@ export {
   bytesToIntLittleEndian,
   intToBytesLittleEndian,
   intToBytesMinEndian,
+  wxLogin,
+  getDialList,
 }
 
 /**
@@ -300,4 +302,74 @@ function intToBytesMinEndian(number, length){
   number = number>>8;
   } while (i<length)
   return bytes;
+}
+
+// 登录接口
+let devUrl = "https://web-api.ycaviation.com/smartam"  // 正式环境
+let testUrl = "https://web-api-test-d.ycaviation.com/smartam"  // 测试环境
+
+// 小程序登录
+function wxLogin(code, success){
+  let param = {
+    code
+  }
+  _request('/oauth/wechat/miniprogram', param, success,'GET')
+}
+
+/**
+ * 获取表盘
+ * @param {表盘} code 
+ * @param {宽度} width 
+ * @param {高度} height 
+ * @param {设备型号} deviceType 
+ * @param {缓存} token 
+ * @param {回调} success 
+ */
+function getDialList( deviceType, token, success) {
+  let param = {
+    code: "cn",
+    width: 240,
+    height: 240,
+    deviceType,
+    token
+  }
+  _request('/app/selectDialplateByCode', param, success, 'GET')
+}
+
+function _request(url, param, success, method = 'POST', fail = {}, complete = {}, header = {
+  'content-type': 'application/x-www-form-urlencoded',
+  'wxMinioProject': 'SmartHealth'
+}) {
+  console.log("network", devUrl + url, param);
+  wx.showLoading({ 
+    title: "加载中...",
+    // duration: 2000
+})
+  wx.request({
+    url: devUrl + url,
+    data: param,
+    header: header,
+    method: method,
+    success: success,
+    complete: (res) => {
+      if (res.statusCode === 200) {
+        // 请求成功的情况
+        wx.showToast({
+          title: 'success',
+          icon: 'success',
+          duration: 1500
+        });
+      } else {
+        // 请求失败的情况
+        wx.showToast({
+          title: res.errMsg || 'fail',
+          icon: 'none', // 使用 'none' 可以显示自定义的错误信息而不带图标
+          duration: 1500
+        });
+      }
+      // 如果有需要，可以在这里调用 wx.hideLoading()
+    },
+    fail: fail,
+    timeout: 20000
+  })
 }

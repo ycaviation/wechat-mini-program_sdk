@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "表盘",
+  "usingComponents": {
+    "modalView":"/components/custom-modal/index"
+  }
+}

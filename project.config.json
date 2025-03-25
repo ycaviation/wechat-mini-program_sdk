@@ -1,6 +1,6 @@
 {
-  "appid": "wx46630f50ec7d32b1",
-  "compileType": "miniprogram",
+  "appid": "wxe1e0a9838f57e796",
+  "compileType": "plugin",
   "libVersion": "3.5.3",
   "packOptions": {
     "ignore": [],
@@ -24,5 +24,6 @@
   "editorSetting": {
     "tabIndent": "insertSpaces",
     "tabSize": 2
-  }
+  },
+  "simulatorPluginLibVersion": {}
 }

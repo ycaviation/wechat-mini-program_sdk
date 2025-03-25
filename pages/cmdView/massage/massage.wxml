@@ -1,0 +1,30 @@
+<!--pages/cmdView/massage/massage.wxml-->
+<import src="../../template/commonHeader.wxml" />
+<template is="common_header" data="{{canvasText}}" />
+<!-- 列表 -->
+<view style="margin-top: 600rpx;">
+  <i-panel title="按摩设备：">
+    <i-cell-group>
+      <i-cell title="启动" bindtap="deviceControl" data-action="0x01"></i-cell>
+      <i-cell title="关闭" bindtap="deviceControl" data-action="0x00"></i-cell>
+      <i-cell title="暂停" bindtap="deviceControl" data-action="0x02"></i-cell>
+      <i-cell title="继续" bindtap="deviceControl" data-action="0x03"></i-cell>
+      <i-cell title="关机" bindtap="peripheraModeControl" data-action="0x03"> </i-cell>
+      <i-cell title="重启" bindtap="peripheraModeControl" data-action="0x04"> </i-cell>
+      <i-cell title=""></i-cell>
+    </i-cell-group>
+  </i-panel>
+  <i-panel title="按摩指令：">
+    <i-cell-group>
+      <i-cell title="获取设备ID" bindtap="queryDeviceId"></i-cell>
+      <i-cell title="获取电量信息" bindtap="queryElectricityInformation"></i-cell>
+      <i-cell title="获取设备状态" bindtap="queryDeviceStatus"></i-cell>
+      <i-cell title="获取设备支持档位数" bindtap="queryDeviceGearPosition"></i-cell>
+      <i-cell title="设置设备运行模式" bindtap="setDeviceOperatingMode"></i-cell>
+      <i-cell title=""></i-cell>
+    </i-cell-group>
+  </i-panel>
+</view>
+<!-- 没有搜索到给提示 -->
+<import src="../../template/alertTemplate.wxml" />
+<template is="comm_alert" />
