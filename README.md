@@ -4,6 +4,8 @@
 
 “玉成小程序SDK” 旨在为开发者提供一套便捷、高效的工具集，帮助其快速集成特定功能至微信小程序中，提升开发效率与质量，降低开发成本与难度。
 
+<img src="./doc/default.jpg" alt="默认" style="zoom:33%;"/><img src="./doc/search.jpg" alt="搜索" style="zoom:33%;" /><img src="./doc/home.jpg" alt="首页" style="zoom:33%;" />
+
 ## 2.项目结构
 
 ```plaintext
@@ -34,7 +36,7 @@ miniprogram（项目根目录，存小程序代码及资源）
 1. 确保您的计算机上已经安装了 Node.js，Node.js 是运行小程序开发所需工具和依赖的基础环境。建议安装长期支持（LTS）版本。
 2. 安装微信开发者工具，您可以从 “微信公众平台” 官方下载地址下载对应操作系统版本的 “微信开发者工具” 并完成安装。
 
-### 3.2,拉取代码
+### 3.2.拉取代码
 
 - gite命令：git clone https://gitee.com/yucheng_3/mini-program-sdk.git (需要安装 git 管理工具)
 - 直接下载 zip 压缩包
@@ -49,9 +51,15 @@ miniprogram（项目根目录，存小程序代码及资源）
 6. 点击 “导入” 按钮。
 7. 等待项目导入完成，微信开发者工具会自动检测项目配置并加载代码。
 
+## 4.视频教程
+
+配置运行项目教程：https://staticpage.ycaviation.com/app/help/mini_program/runTutorial.mp4
+
+使用教程：https://staticpage.ycaviation.com/app/help/mini_program/useTutorial.mp4
+
 # 二、SDK 概述
 
-* 根据官方文档https://developers.weixin.qq.com/miniprogram/dev/framework/plugin/using.html
+* 根据官方文档 https://developers.weixin.qq.com/miniprogram/dev/framework/plugin/using.html
 
 
 * 通过 requirePlugin 来调用 api
@@ -2811,6 +2819,12 @@ const deepSleepFlag = 0xF1
 /// 浅睡标志
 const lightSleepFlag = 0xF2
 
+/// 眼动标志
+const remSleepFlag = 0xF3
+
+/// 清醒标志
+const awakeSleepFlag = 0xF4
+
 // MARK: - 错误分类
 
 // 成功
@@ -2921,8 +2935,8 @@ const queryHealthDataSleep = 0x04
 const queryHealthDataHeartRate = 0x06
 const queryHealthDataBloodPressure = 0x08
 const queryHealthDataCombinedData = 0x09
-const queryHealthDataInvasiveMeasurement = 0x2f
-const queryHealthDataECG = 0x00
+const queryHealthDataInvasiveMeasurement = 0x2F
+const queryHealthDataHistoryBody = 0x33
 
 const replyHealthDataStep = 0x11
 const replyHealthDataSleep = 0x13
@@ -2937,11 +2951,13 @@ const deleteHealthDataHeartRate = 0x42
 const deleteHealthDataBloodPressure = 0x43
 const deleteHealthDataCombinedData = 0x44
 const deleteHealthDataInvasiveMeasurement = 0x4C
-
 const healthDataBblockConfirm = 0x80
 
 // MARK: - 设备控制分组
 const YCDeviceControlCommandID = 0x04
+// 手环返回 APP 启动单次测量结果
+const measureStatus = 0x0E
+const measureECGStatus = 0x0B
 
 // MARK: - 实时上传
 const YCRealTimeDataCommandID = 0x06
@@ -2949,6 +2965,8 @@ const realStepDataUpload = 0x00
 const realHeartRateDataUpload = 0x01
 const realBloodOxygenUpload = 0x02
 const realBloodPressureUpload = 0x03
+const realHrvUpload = 0x04
+
 
 
 // MARK: - 闹钟类型 
@@ -2977,6 +2995,7 @@ const realTimeDataTypeBloodPressure = 3
 
 // hrv (保留)
 const realTimeDataTypeHrv = 4
+const startHrv = 0x03
 
 // 呼吸率 (保留)
 const realTimeDataTypeRespirationRate = 5
@@ -2987,15 +3006,19 @@ const realTimeDataTypeseSportMode = 6
 // 运动组合数据 (保留)
 const realTimeDataTypeCombinedData = 7
 
+// ECG
+const queryHealthDataECG = 0x00
+
 // MARK: - 接收实时数据类型
-const receivedRealTimeStep = 0x0        // 步数
-const receivedRealTimeHeartRate = 0x01  // 心率
-const receivedRealTimeBloodOxygen = 0x02  // 血氧
-const receivedRealTimeBloodPressure = 0x03  // 血压
-const receivedRealTimePPG = 0x04  // PPG
-const receivedRealTimeECG = 0x05  // ECG
-const receivedRealTimePressure = 0x10 // 压力
-const receivedRealTimeMonitoringMode = 0x0D // 监测数据(包含运动数据)
+const receivedRealTimeStep = 0x0
+const receivedRealTimeHeartRate = 0x01
+const receivedRealTimeBloodOxygen = 0x02
+const receivedRealTimeBloodPressure = 0x03
+const receivedRealTimePPG = 0x04
+const receivedRealTimeECG = 0x05
+const receivedRealTimeHrv = 0x06
+const receivedRealTimePressure = 0x10
+const receivedRealTimeMonitoringMode = 0x0D // 接收监测数据(包含运动数据)
 
 // MARK: - 天气类型
 const weatherTypeUnknow = 0
@@ -3007,22 +3030,37 @@ const weatherTypeSnow = 5
 const weatherTypeFoggy = 6
 
 // MARK: - 血糖校准模式
-// 餐前
-const bloodGlucoseCalibrationModeBeforeMeal = 0
-// 餐后
-const bloodGlucoseCalibrationModeAfterMeal = 1
+const bloodGlucoseCalibrationModeBeforeMeal = 0 // 餐前
+const bloodGlucoseCalibrationModeAfterMeal = 1 // 餐后
 
 // MARK: - 波形上传控制
-const waveUploadStateOff = 0                        // 关闭
-const waveUploadStateUploadWithOutSerialnumber = 1  // 开始上传且上传包不带序号
-const waveUploadStateUploadSerialnumber = 2         // 开始上传且上传包带8位序号
+const waveUploadStateOff = 0 // 关闭
+const waveUploadStateUploadWithOutSerialnumber = 1 // 开始上传且上传包不带序号
+const waveUploadStateUploadSerialnumber = 2 // 开始上传且上传包带8位序号
 
-const waveUploadDataTypePPG = 0                 // 光电波形
-const waveUploadDataTypeECG = 1                 // 心电波形
-const waveUploadDataTypeMultiAxisSensor = 2     // 多轴传感器波形
-const waveUploadDataTypeAmbientLight  = 3       // 环境光
+const waveUploadDataTypePPG = 0 // 光电波形
+const waveUploadDataTypeECG = 1 // 心电波形
+const waveUploadDataTypeMultiAxisSensor = 2 // 多轴传感器波形
+const waveUploadDataTypeAmbientLight = 3 // 环境光
 
-// MARK: 健康饮食指令
+//采集指令
+const YCCollectDataTypeDataCommandID = 0x07
+const YCCollectDataKeyQuery = 0
+const YCCollectDataKeyRetrieveIndex = 1
+const YCCollectDataKeyRetrieveTimeStamp = 2
+const YCCollectDataKeyReceiveData = 0x10
+const YCCollectDataKeyReceiveCheckInfo = 0x20
+const YCCollectDataKeyDeleteIndex = 0x30
+const YCCollectDataKeyDeleteTimeStamp = 0x31
+
+const YCCollectDataEcg = 0
+const YCCollectDataPpg = 1
+
+// 心电指令key
+const electrodeKey = 0x14
+
+// MARK: - 饮食建议
+// 指令
 const YCAppDistributeHealthInfoCommandID = 0x0B
 const startSendHealthInfoSummary = 0x00
 const sendHealthInfoDetailData = 0x01
@@ -3036,47 +3074,48 @@ const YCDistributeHealthInfoTypeMentalSleep = 0x04 // 心理睡眠
 const YCDistributeHealthInfoTypeTraditionalChineseMedicine = 0x05 // 中医养生
 const YCDistributeHealthInfoTypeHealthFoodData = 0x06 // 食材数据
 
-// 外设指令
-const peripheralID = 0x0F  // 外设模块通用Command ID
-const count = 0x00   // 上传次数
-
-const deviceId1 = 0x01  //设备ID1
-const deviceId2 = 0x02  //设备ID2
-
-const peripheralParamP = 0x50     // 字母P十六进制
-const peripheralParamE = 0x45     // 字母E十六进制
-const peripheralParamR = 0x52     // 字母R十六进制
-
-const peripheralParamCmd1 = 0x01     // 操作指令 cmd 1
-const peripheralParamCmd2 = 0x02     // 操作指令 cmd 2
-
-const queryDeviceIdKey = 0x01                   // 获取设备ID Key
-const queryElectricityInformationKey = 0x03     // 获取电量信息 Key
-const queryDeviceStatusKey = 0x51               // 获取设备状态 Keys
-const queryDeviceGearPositionKey = 0x51         // 获取设备支持档位数 Key
-const setDeviceOperatingModeKey = 0x50          // 设置运行模式 key
-const deviceControlKey = 0x04                   // 设备控制 Key
-const peripheraModeControlKey = 0x04            // 关机、重启 Key
-
-
-// 测量ecg
+// 测量控制
 // 控制类型
 const stop = 0x00 //关闭
 const start = 0x01 // 单次测量
 const continuous = 0x02 // 连续测量、检测
+// 功能类型
+const measureHrData = 0x00 // 心率
+const measureBpData = 0x01 // 血压
+const measureBoData = 0x02 // 血氧
+const measureBrData = 0x03 // 呼吸率
+const measureTempData = 0x04 // 体温
+const measureBsData = 0x05 // 血糖
+const measureUaData = 0x06 // 尿酸
+const measureBkData = 0x07 // 血酮
+const measureEdaData = 0x08 // EDA
+const measureHfData = 0x09 // 血脂
+const measureHrvData = 0x0A // hrv
+const measurePpgData = 0x0B // ppg
+const measurePressData = 0x0C // 压力
 
-// MARK: - 波形上传控制
-const waveUploadStateOff = 0 // 关闭
-const waveUploadStateUploadWithOutSerialnumber = 1 // 开始上传且上传包不带序号
-const waveUploadStateUploadSerialnumber = 2 // 开始上传且上传包带8位序号
-const waveUploadDataTypePPG = 0 // 光电波形
-const waveUploadDataTypeECG = 1 // 心电波形
 
-// 电极佩戴状态指令key
-const electrodeKey = 0x14
-// 手环返回 APP 启动单次测量结果
-const measureStatus = 0x0E
-const measureECGStatus = 0x0B
+// 外设指令
+const peripheralID = 0x0F // 外设模块通用Command ID
+const count = 0x00 // 上传次数
+
+const deviceId1 = 0x01 //设备ID1
+const deviceId2 = 0x02 //设备ID2
+
+const peripheralParamP = 0x50 // 字母P十六进制
+const peripheralParamE = 0x45 // 字母E十六进制
+const peripheralParamR = 0x52 // 字母R十六进制
+
+const peripheralParamCmd1 = 0x01 // 操作指令 cmd 1
+const peripheralParamCmd2 = 0x02 // 操作指令 cmd 2
+
+const queryDeviceIdKey = 0x01 // 获取设备ID Key
+const queryElectricityInformationKey = 0x03 // 获取电量信息 Key
+const queryDeviceStatusKey = 0x51 // 获取设备状态 Key
+const queryDeviceGearPositionKey = 0x51 // 获取设备支持档位数 Key
+const setDeviceOperatingModeKey = 0x50 // 设置运行模式 key
+const deviceControlKey = 0x04 // 设备控制 Key
+const peripheraModeControlKey = 0x04 // 关机、重启 Key
 ```
 
 # 三、表盘市场
