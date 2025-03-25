@@ -19,7 +19,7 @@
   },
   "plugins": {
     "hello-plugin": {
-      "version": "dev",
+      "version": "2.0.3",
       "provider": "wxe1e0a9838f57e796"
     }
   },

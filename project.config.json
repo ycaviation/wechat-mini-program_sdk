@@ -1,6 +1,6 @@
 {
   "appid": "wxe1e0a9838f57e796",
-  "compileType": "plugin",
+  "compileType": "miniprogram",
   "libVersion": "3.5.3",
   "packOptions": {
     "ignore": [],
