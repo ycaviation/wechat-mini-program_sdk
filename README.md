@@ -4,8 +4,6 @@
 
 “玉成小程序SDK” 旨在为开发者提供一套便捷、高效的工具集，帮助其快速集成特定功能至微信小程序中，提升开发效率与质量，降低开发成本与难度。
 
-<img src="./doc/default.jpg" alt="默认" style="zoom:33%;"/><img src="./doc/search.jpg" alt="搜索" style="zoom:33%;" /><img src="./doc/home.jpg" alt="首页" style="zoom:33%;" />
-
 ## 2.项目结构
 
 ```plaintext
