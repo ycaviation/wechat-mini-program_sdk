@@ -1,0 +1,80 @@
+/* pages/dial/index.wxss */
+.container{
+  width: 50%;
+  text-align: center;
+  margin: 20vh auto;
+}
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  position: fixed; /* 使用固定定位 */
+  top: 50%; /* 距离顶部 50% */
+  left: 50%; /* 距离左侧 50% */
+  transform: translate(-50%, -50%); /* 通过平移自身宽度和高度的 50% 来实现居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50vw;
+  background-color: #fff;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  z-index: 1002;
+}
+
+
+.progress-container {
+  width: 100%;
+  height: 20px;
+  background-color: #f0f0f0;
+  border-radius: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #ff6347;
+  border-radius: 10px;
+}
+
+
+/*遮罩层*/
+.modal-mask{
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1001;
+}
+/*遮罩内容*/
+.modal-content{
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  background-color: rgb(255, 255, 255);
+  border-radius: 10rpx;
+  padding: 20rpx;
+  text-align: center;
+  z-index: 1002;
+}
+
+.main-content text {
+  margin-bottom: 20rpx; 
+  display: block; 
+}
+

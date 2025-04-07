@@ -1,9 +1,9 @@
 {
   "pages": [
+
     "pages/index/index",
     "pages/cmdView/dial/dial",
     "pages/bleList/bleList",
-    "pages/cmdView/scan/scan",
     "pages/cmdView/login/login",
     "pages/cmdView/read/readView",
     "pages/cmdView/wirte/writeView",
@@ -12,6 +12,7 @@
     "pages/cmdView/ecg/ecg",
     "pages/cmdView/massage/massage",
     "pages/cmdView/sleepAid/sleepAid",
+    "pages/cmdView/firmware/firmware",
     "pages/cmdView/realTime/realTime"
   ],
   "window": {
@@ -19,7 +20,7 @@
   },
   "plugins": {
     "hello-plugin": {
-      "version": "2.0.3",
+      "version": "dev",
       "provider": "wxe1e0a9838f57e796"
     }
   },

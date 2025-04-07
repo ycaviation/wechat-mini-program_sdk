@@ -1,7 +1,7 @@
 
-// import { BluetoothManager,init } from "./lib/bluetoothManager";
 const bluetooth = requirePlugin("hello-plugin")
 const util = require("./utils/util");
+const globalData_ = requirePlugin("hello-plugin")
 // app.js
 App({
 
@@ -15,18 +15,33 @@ App({
     /** 是否连接蓝牙 */
     BDevName: "",
     devcieInfo: null,
-    /** 蓝牙设备信息 */
-    bluetoothManager: null,
   },
 
   onLaunch() {
-    // 初始化
-    bluetooth.init((res)=>{
-      this.globalData.bluetoothManager = res
-    })
-    bluetooth.onBLEConnectionStateChange((res)=>{
-      console.log("监听到蓝牙状态发生改变：",res);
-    })
+bluetooth.onBLEConnectionStateChange((res) => {
+  console.log("监听到蓝牙状态发生改变：", res);
+  if (!res.connected) {
+    setTimeout(()=>{
+      wx.showToast({
+        title: '蓝牙断开',
+        icon: 'fail',
+        duration: 1500, 
+        success: () => {
+          setTimeout(() => {
+            this.globalData.isConnectedBluetooth = false;
+            this.globalData.BDevName = "";
+            globalData_.resetConnectGloablData();
+            wx.reLaunch({
+              url: '/pages/index/index',
+            });
+          }, 2000); // 设置定时器，2秒后执行跳转
+        }
+      });
+    },1000)
+
+  }
+});
+
 
     // 后台登录，刷新token
     wx.login({

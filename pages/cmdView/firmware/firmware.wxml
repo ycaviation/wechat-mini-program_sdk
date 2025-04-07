@@ -1,0 +1,15 @@
+<view class="container">
+  <button bindtap="chooseFile">选择固件</button>
+</view>
+
+<view class="modal-mask" wx:if="{{showModal}}"></view>
+<view class='modal' wx:if="{{showModal}}">
+<!-- 遮罩层 -->
+  <!-- modal弹窗-->
+    <view class='modal-content'>
+      <scroll-view scroll-y class='main-content'>
+        <text>{{modalTitle}}</text>
+        <progress percent="{{progress}}"></progress>
+      </scroll-view>
+    </view>
+</view>

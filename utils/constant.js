@@ -216,6 +216,7 @@ const receivedRealTimeECG = 0x05
 const receivedRealTimeHrv = 0x06
 const receivedRealTimePressure = 0x10
 const receivedRealTimeMonitoringMode = 0x0D // 接收监测数据(包含运动数据)
+const findPhone = 0x00 // 寻找手机
 
 // MARK: - 天气类型
 const weatherTypeUnknow = 0
@@ -468,6 +469,7 @@ module.exports = {
   receivedRealTimeECG,
   receivedRealTimeHrv,
   receivedRealTimeMonitoringMode,
+  findPhone,
 
   //采集指令
 YCCollectDataTypeDataCommandID,

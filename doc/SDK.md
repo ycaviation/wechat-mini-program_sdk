@@ -17,8 +17,7 @@ const YCBluetoothPlugin = requirePlugin("YCBluetooth-plugin");
 
 ### API
 ```js
-function initBluetooth(callback); 	 // 原始连接，没有杰理认证，不支持表盘市场
-function init(callback);			// 新增杰理认证，支持杰理表盘
+function initBluetooth(callback); 	 // 初始化
 ```
 ### 参数：
 * callback: 初始化的结果

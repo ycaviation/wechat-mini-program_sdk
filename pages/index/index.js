@@ -5,8 +5,7 @@ const {
   handleAlert,
 } = require("../../utils/alertUtil"); /**提示框工具类*/
 
-const { BTManager,getBtManager } = requirePlugin("hello-plugin")
-const { printLog } = require("../../utils/util");
+const appControlAPI = requirePlugin("hello-plugin")
 const app = getApp() // 获取应用实例
 Page({
   data: {
@@ -20,25 +19,15 @@ Page({
    */
   onLoad() {
     var that = this;
-    // 获取蓝牙管理模块
-    getBtManager().then(({ BTManager }) => {
-      console.log("模块导入成功", BTManager);
-      if (BTManager?.isJieLi()) {
-        console.log("当前是否为杰理设备：",BTManager?.isJieLi());
-        this.setData({
-          isJL: true,
-        })
-      }
-    }).catch(error => {
-      console.error("模块导入失败:", error);
-    });
 
- 
     if (app.globalData.isConnectedBluetooth == true) {
       handleToast("蓝牙已连接", "warning", 3.5)
+      const flag = appControlAPI.isJieLi()
+      console.log("当前是否为杰理设备：",flag);
       that.setData({
         blebuttonText: "connect.png",
-        isConnectedBluetooth: app.globalData.isConnectedBluetooth
+        isConnectedBluetooth: app.globalData.isConnectedBluetooth,
+        isJL: flag,
       })
     } else {
       // 没有连接蓝牙提示
@@ -53,8 +42,8 @@ Page({
    */
   clickConnectBle() {
     wx.reLaunch({
-      url: '/pages/cmdView/scan/scan'   // 带表盘功能
-      // url: '/pages/bleList/bleList'  // 不带表盘
+      // url: '/pages/cmdView/scan/scan'   // 带表盘功能
+      url: '/pages/bleList/bleList'  // 不带表盘
     })
   },
 

@@ -14,7 +14,6 @@ const {
   PackResFormat,
   Uint8ArrayToString,
   getBtManager
-  
 } = requirePlugin("hello-plugin")
 
 var RCSPOpSystemInfo;
@@ -53,10 +52,10 @@ Page({
    */
   onLoad(options) {
       // 导入模块
-      getBtManager().then(({ RCSPOpSystemInfos, RCSPOpWatchDials }) => {
-        console.log("模块导入成功", RCSPOpSystemInfos, RCSPOpWatchDials);
-        RCSPOpSystemInfo = RCSPOpSystemInfos;
-        RCSPOpWatchDial = RCSPOpWatchDials;
+      getBtManager().then(({ systemInfo, watchDial }) => {
+        console.log("模块导入成功", systemInfo, watchDial);
+        RCSPOpSystemInfo = systemInfo;
+        RCSPOpWatchDial = watchDial;
       }).catch(error => {
         console.error("模块导入失败:", error);
       });

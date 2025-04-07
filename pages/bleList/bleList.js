@@ -20,7 +20,6 @@ Page({
    * 页面的初始数据
    */
   data: {
-    serviceId: 'BE940000-7333-BE46-B7AE-689E71722BD5',
     BluetoothDataList: [],
     devices: [],
     connected: false,
@@ -205,9 +204,9 @@ Page({
         app.globalData.isConnectedBluetooth = false;
         app.globalData.BDevName = "";
         globalData_.resetConnectGloablData();
-        wx.reLaunch({
-          url: '/pages/index/index',
-        })
+        // wx.reLaunch({
+        //   url: '/pages/index/index',
+        // })
       } else {
         util.printLog("================断开连接时发生错误：", res)
       }

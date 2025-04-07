@@ -24,6 +24,7 @@
     <i-cell-group>
       <i-cell title="单次测量心率"  bindtap="startMeasureHr"></i-cell>
       <i-cell title="停止测量心率"  bindtap="stopMeasureHr"></i-cell>
+      <i-cell title="开始运动"  bindtap="controlSport"></i-cell>
     </i-cell-group>
   </i-panel>
 
@@ -37,6 +38,7 @@
   <i-cell-group>
     <i-cell title="设置天气" bindtap="setWeather"></i-cell>
     <i-cell title="查找设备" bindtap="findDevice"></i-cell>
+    <i-cell title="查找手机" bindtap="findPhone"></i-cell>
     <i-cell title="血压校准(115/75)" bindtap="BloodPressureCalibration"></i-cell>
     <i-cell title="血糖校准(4.9 餐前)" bindtap="BloodGlucoseCalibration"></i-cell>
     <i-cell title="尿酸校准" bindtap="UricAcidCalibration"></i-cell>

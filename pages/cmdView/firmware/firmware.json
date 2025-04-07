@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "固件OTA",
+  "usingComponents": {
+    "modalView": "/components/custom-modal/index"
+  }
+}

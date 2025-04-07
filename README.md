@@ -74,8 +74,7 @@ const YCBluetoothPlugin = requirePlugin("YCBluetooth-plugin");
 ### API
 
 ```js
-function initBluetooth(callback); 	 // 原始连接，没有杰理认证，不支持表盘市场
-function init(callback);			// 新增杰理认证，支持杰理表盘（搜索连接方式必须使用 --> 三、表盘市场 -->提供的API）
+function initBluetooth(callback); 	 // 初始化
 ```
 
 ### 参数：
@@ -3146,121 +3145,10 @@ YCBluetoothPlugin.init((res) => {
 ```
 
 
-# 1.设备相关
 
-## 1.1 搜索设备
+# 1、表盘相关
 
-### API
-
-```js
-function startScan();
-```
-
-### 参数
-
-* 无
-
-### 使用示例
-
-```js
-const bluetoothManager = app.globalData.bluetoothManager;
-// 搜索设备 -- 搜索到的设备在回调中返回
-bluetoothManager.startScan();
-
-```
-
-## 1.2 停止搜索
-
-### API
-
-```js
-function stopScan();
-```
-
-### 参数
-
-* 无
-
-### 使用示例
-
-```js
-const bluetoothManager = app.globalData.bluetoothManager;
-// 停止搜索
-bluetoothManager.stopScan();
-```
-
-## 1.3 连接设备
-
-### API
-
-```js
-function connectDevice(deviceId, isOTA);
-```
-
-### 参数
-
-* deviceId: 需要连接设备的设备ID, Android: mac地址, iOS: UUID
-* isOTA:  isOTA
-
-### 使用示例
-
-```js
-const bluetoothManager = app.globalData.bluetoothManager
-// 连接设备
-bluetoothManager.connectDevice(device, false)
-```
-
-
-## 1.4 断开连接
-
-### API
-
-```js
-function disconnectDevice();
-```
-
-### 参数
-
-* deviceId: 需要连接设备的设备ID, Android: mac地址, iOS: UUID
-* callBack: 断开连接结果
-
-### 使用示例
-
-```js
-const bluetoothManager = app.globalData.bluetoothManager
-bluetoothManager.disconnectDevice();
-```
-
-## 1.5.回调
-
-```js
-const {
-  // 表盘API
-  BluetoothEventCallback,
-  BluetoothManager,
-  logi,
-} = requirePlugin("hello-plugin")
-const bluetoothManager = app.globalData.bluetoothManager
-// 初始化回调
-var sBluetoothEventCallback = new BluetoothEventCallback();
-// 搜索设备回调
-sBluetoothEventCallback.onFoundDev = this._onFoundDevs
-// 连接成功回调
-sBluetoothEventCallback.onDevStatusSuccess = this._onDevConnectSuccess
-// 断开连接回调
-sBluetoothEventCallback.onDevStatusDisconnect = this._onDevDisconnect
-// 连接失败回调
-sBluetoothEventCallback.onDevStatusFailed = this._onDevConnectFailed
-// 添加回调事件
-bluetoothManager.addBluetoothEventCallback(sBluetoothEventCallback)
-// 移除回调事件
-bluetoothManager.removeBluetoothEventCallback(sBluetoothEventCallback)
-
-```
-
-# 2.表盘相关
-
-## 2.1 导入表盘模块
+## 1.1 导入表盘模块
 
 ### API
 
@@ -3286,7 +3174,7 @@ getBtManager().then(({ RCSPOpSystemInfos, RCSPOpWatchDials }) => {
 });
 ```
 
-## 2.2  获取手表Flash资源文件列表
+## 1.2  获取手表Flash资源文件列表
 
 ### API
 
@@ -3326,7 +3214,7 @@ RCSPOpWatchDial.getWatchResourseFileList().then((res) => {
 })
 ```
 
-## 2.3 设置正在使用的表盘
+## 1.3 设置正在使用的表盘
 
 ### API
 
@@ -3353,7 +3241,7 @@ RCSPOpWatchDial?.getUsingDial().then((res) => {
 
 
 
-## 2.4 添加手表Flash资源文件
+## 1.4 添加手表Flash资源文件
 
 ### API
 
@@ -3414,7 +3302,7 @@ RCSPOpWatchDial?.addWatchResourseFile(data, fileName, lastModifyTime, refreshDir
 
 
 
-## 2.5 下载表盘
+## 1.5 下载表盘
 
 ### API
 
@@ -3475,7 +3363,7 @@ const downloadTask = wx.downloadFile({
 
 
 
-## 2.6 切换表盘
+## 1.6 切换表盘
 
 ### API
 
@@ -3501,7 +3389,7 @@ RCSPOpWatchDial?.setUsingDial(file).then((res) => {
 
 
 
-## 2.7 移除表盘
+## 1.7 移除表盘
 
 ### API
 
@@ -3527,7 +3415,7 @@ RCSPOpWatchDial?.deleteDial(file).then(()=>{
 
 
 
-## 2.8 表盘操作事件回调
+## 1.8 表盘操作事件回调
 
 ### API
 
@@ -3574,7 +3462,7 @@ RCSPOpWatchDial?.unregisterEventCallback(callback)
 RCSPOpWatchDial?.removeAllEventCallback()
 ```
 
-# 3.相关后台API
+# 2、相关后台API
 
 地址：https://apifox.com/apidoc/shared-5d65be12-1bc5-4c56-85e6-cd92b4b52c63
 
