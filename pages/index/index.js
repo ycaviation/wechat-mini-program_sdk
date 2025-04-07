@@ -27,7 +27,7 @@ Page({
       that.setData({
         blebuttonText: "connect.png",
         isConnectedBluetooth: app.globalData.isConnectedBluetooth,
-        isJL: flag,
+        isJL: flag && app.globalData.supportOTA,
       })
     } else {
       // 没有连接蓝牙提示

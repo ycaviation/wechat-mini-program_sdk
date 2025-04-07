@@ -158,7 +158,6 @@ Page({
     const ds = e.currentTarget.dataset
     const deviceId = ds.deviceId
     const name = ds.name
-    console.log("传递的参数e",e);
 
     util.printLog("------------点击连接" + deviceId  + ", " + JSON.stringify(e))
 
