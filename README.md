@@ -53,9 +53,9 @@ miniprogram（项目根目录，存小程序代码及资源）
 
 ## 4.视频教程
 
-配置运行项目教程：https://staticpage.ycaviation.com/app/help/mini_program/runTutorial.mp4
+配置运行项目教程：https://staticpage.ycaviation.com/app/help/miniProgram/runTutorial.mp4
 
-使用教程：https://staticpage.ycaviation.com/app/help/mini_program/useTutorial.mp4
+使用教程：https://staticpage.ycaviation.com/app/help/miniProgram/useTutorial.mp4
 
 # 二、SDK 概述
 
