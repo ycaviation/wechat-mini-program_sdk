@@ -1,10 +1,9 @@
 
-const {
-  startOTA,
-  OTAConfig,
-  UpgradeType
-} = requirePlugin("hello-plugin")
 const app = getApp()
+// 杰理模块
+var JlModel;
+var OTAConfig;
+var UpgradeType;
 
 Page({
 
@@ -100,12 +99,12 @@ Page({
   },
   startUp() {
 
-    const otaConfig = new OTAConfig()
+    const otaConfig = new JlModel.OTAConfig()
     otaConfig.isSupportNewRebootWay = true
     otaConfig.updateFileData = this.upgradeData
     console.log("upgradeData size:" + this.upgradeData.length);
 
-    startOTA(otaConfig, {
+    JlModel.startOTA(otaConfig, {
       onStartOTA: () => {
         this.setData({ isShowProgress: true, mStatus: 0 })
         // setTimeout(()=>{
@@ -119,10 +118,10 @@ Page({
         this.setData({
           progress: progress
         })
-        if (type == UpgradeType.UPGRADE_TYPE_CHECK_FILE) {
+        if (type == JlModel.UpgradeType.UPGRADE_TYPE_CHECK_FILE) {
           this.setData({ mValue: progress, mStatus: 0,modalTitle:'读取文件...' })
         }
-        if (type == UpgradeType.UPGRADE_TYPE_FIRMWARE) {
+        if (type == JlModel.UpgradeType.UPGRADE_TYPE_FIRMWARE) {
           this.setData({ mValue: progress, mStatus: 1,modalTitle:'升级中...' })
 
         }
@@ -159,7 +158,11 @@ Page({
     });
   },
   onLoad() {
-
+    require('../../../lib/index',(mod)=>{
+      JlModel = mod
+    }, ({ errMsg, mod }) => {
+      console.error(`path: ${mod}, ${errMsg}`)
+    })
   },
 
 })

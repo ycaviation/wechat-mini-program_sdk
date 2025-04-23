@@ -14,7 +14,8 @@ App({
     /** 是否连接蓝牙 */
     BDevName: "",
     devcieInfo: null,
-    supportOTA : false // 是否支持杰理OTA
+    supportOTA: false, // 是否开启杰理OTA
+    isJlAutned: false, // 判断是否已认证
   },
 
   onLaunch() {
@@ -29,6 +30,7 @@ App({
             success: () => {
               setTimeout(() => {
                 this.globalData.isConnectedBluetooth = false;
+                this.globalData.isJlAutned = false;
                 this.globalData.BDevName = "";
                 globalData_.resetConnectGloablData();
                 wx.reLaunch({

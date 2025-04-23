@@ -6,16 +6,12 @@ const {
   succeed,
   failed,
 } = require("../../../utils/constant")
-
 const {
   queryDevcieModel,
-  // 表盘API
-  OPDirectoryBrowse,
-  PackResFormat,
-  Uint8ArrayToString,
-  getBtManager
 } = requirePlugin("hello-plugin")
-
+  // 杰理模块
+var JlModel;
+  // 表盘API
 var RCSPOpSystemInfo;
 var RCSPOpWatchDial;
 var callback;
@@ -51,14 +47,20 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-      // 导入模块
-      getBtManager().then(({ systemInfo, watchDial }) => {
+    require('../../../lib/index',(mod)=>{
+      JlModel = mod
+      // 导入管理模块
+      JlModel.getBtManager().then(({ systemInfo, watchDial }) => {
         console.log("模块导入成功", systemInfo, watchDial);
         RCSPOpSystemInfo = systemInfo;
         RCSPOpWatchDial = watchDial;
       }).catch(error => {
         console.error("模块导入失败:", error);
       });
+    
+    }, ({ errMsg, mod }) => {
+      console.error(`path: ${mod}, ${errMsg}`)
+    })
 
     // 获取设备型号
     queryDevcieModel((state,res)=>{
@@ -211,7 +213,7 @@ Page({
                 this.lastModifyTime = tempFilePaths[0].time;
                 this.dialData = uint8;
 
-                const packResFormat = new PackResFormat();
+                const packResFormat = new JlModel.PackResFormat();
                 const fileName = tempFilePaths[0].name;
                 console.log("读取文件成功", uint8, "fileName:" + fileName);
                 const fileInfoData = packResFormat.getFileData(uint8, fileName + '.json');
@@ -223,7 +225,7 @@ Page({
                     duration: 2000 
                   });
                 } else {
-                  const fileInfo = Uint8ArrayToString(fileInfoData);
+                  const fileInfo = JlModel.Uint8ArrayToString(fileInfoData);
                   this.setData({
                     fileStatus: 2, fileName: fileName, fileInfo: fileInfo
                   });
@@ -286,7 +288,7 @@ Page({
             };
             console.log("addWatchResourseFile", fileName, this.dialData, this.lastModifyTime);
             RCSPOpWatchDial?.addWatchResourseFile(this.dialData, fileName, this.lastModifyTime, true, _callback).then((res) => {
-              if (res instanceof OPDirectoryBrowse.File) {
+              if (res instanceof JlModel.OPDirectoryBrowse.File) {
                 RCSPOpWatchDial?.setUsingDial(res);
                 console.log("安装完成后的");
               } else if (res == undefined) {
@@ -479,7 +481,7 @@ Page({
                   that.lastModifyTime = 0//tempFilePaths[0].time
                   that.dialData = uint8
 
-                  const packResFormat = new PackResFormat()
+                  const packResFormat = new JlModel.PackResFormat()
                   const names = item.fileName.split('/')
                   const fileName = names[names.length - 1]
                   const fileInfoData = packResFormat.getFileData(uint8, fileName + '.json')
@@ -493,7 +495,7 @@ Page({
                     });
                     that.hideModal()
                   } else {
-                    const fileInfo = Uint8ArrayToString(fileInfoData)
+                    const fileInfo = JlModel.Uint8ArrayToString(fileInfoData)
                     that.setData({
                       fileStatus: 2, fileName: fileName, fileInfo: fileInfo
                     })

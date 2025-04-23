@@ -16,8 +16,8 @@
     <i-cell title="助眠" is-link url="/pages/cmdView/sleepAid/sleepAid"></i-cell>
     <i-cell title="按摩" is-link url="/pages/cmdView/massage/massage"></i-cell>
     <i-cell title="登录" is-link url="/pages/cmdView/login/login"></i-cell>
-    <i-cell title="表盘" is-link url="/pages/cmdView/dial/dial" wx:if="{{isJL}}"></i-cell>
-    <i-cell title="固件" is-link url="/pages/cmdView/firmware/firmware" wx:if="{{isJL}}"></i-cell>
+    <i-cell title="表盘" is-link url="/pages/cmdView/dial/dial" wx:if="{{flag}}"></i-cell>
+    <i-cell title="固件" is-link url="/pages/cmdView/firmware/firmware" wx:if="{{flag}}"></i-cell>
   </i-cell-group>
 </view>
 <view class="foot">

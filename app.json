@@ -1,6 +1,5 @@
 {
   "pages": [
-
     "pages/index/index",
     "pages/cmdView/dial/dial",
     "pages/bleList/bleList",
@@ -20,7 +19,7 @@
   },
   "plugins": {
     "hello-plugin": {
-      "version": "dev",
+      "version": "3.1.2",
       "provider": "wxe1e0a9838f57e796"
     }
   },

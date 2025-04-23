@@ -35,6 +35,7 @@ const {
   receivedRealTimeStep,
   receivedRealTimeHeartRate,
   receivedRealTimeBloodOxygen,
+  receivedRealTimePressure,
   receivedRealTimeBloodPressure,
   receivedRealTimePPG,
   receivedRealTimeECG,
@@ -243,22 +244,63 @@ Page({
   // mark: 实时上传健康数据 （血压）
   realTimeBloodPressureUplod(e) {
 
-    var flag = e.currentTarget.dataset.flag
+    var flag = e.currentTarget.dataset.flag === 'true' ? true : false;
     var that = this
     alertUtil.handleToast("命令执行中", "loading", 0)
     util.printLog("发送指令: " + flag, e.currentTarget.dataset)
     appControlAPI.realTimeDataUplod(flag, realTimeDataTypeBloodPressure, (state, res) => {
       // util.printLog("接收成功",res)
+      let message = flag ? "开启" : "关闭"
       if (state == 0) {
         that.setData({
-          canvasText: that.data.canvasText + "\n开启血压实时上传：success"
+          canvasText: that.data.canvasText + "\n" + message + "血压实时上传：success"
         })
       } else {
         that.setData({
-          canvasText: that.data.canvasText + "\n开启血压实时上传：fail"
+          canvasText: that.data.canvasText + "\n" + message + "血压实时上传：fail"
         })
       }
       alertUtil.closeToast()
+    })
+
+    appControlAPI.receiveRealTimeData(function (realTimeDataType, res) {
+      if (realTimeDataType == receivedRealTimeStep) {
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n实时步数：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      } else if (realTimeDataType == receivedRealTimeHeartRate) {
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n实时心率：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      } else if (realTimeDataType == realBloodPressureUpload) {
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n实时数据：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      } else if (realTimeDataType == measureStatus){
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n单次测量结果：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      } else if (realTimeDataType == receivedRealTimePressure){
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n实时压力：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      } else if (realTimeDataType == receivedRealTimeBloodOxygen){
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n实时血氧：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      }
     })
   },
 

@@ -3202,66 +3202,137 @@ const deviceControlKey = 0x04 // 设备控制 Key
 const peripheraModeControlKey = 0x04 // 关机、重启 Key
 ```
 
-# 三、表盘市场
+# 三、杰理表盘、OTA
 
 * 杰理官方文档https://doc.zh-jieli.com/Apps/Wechat/health/zh-cn/master/Development/health/interface_desc.html#id9
 * sdk使用说明
-  1.请尽量保证ota-rcsp.ts文件的不被修改。
+  1.请尽量保证lib文件的不被修改。
   2.小程序代码上传时，不要选择上传代码时自动压缩脚本文件，会导致sdk找不到类，在"微信开发者工具"-》"详情"-》"本地设置"-》取消勾选"上传代码时自动压缩脚本文件"。
   3.目前图片裁剪仅支持放大缩小偏移，暂不支持翻转，如需实现，请自己参考demo或网上参考实现。
 
-## 初始化
+## 初始化整体流程
 
-### API
+1. 导入分包模块
+2. 开始杰理认证
+3. 导入相关API、属性值
+4. 开始OTA
 
-```js
-function init(callback);			// 新增杰理认证，支持杰理表盘
-```
+### 1、配置分包
 
-### 参数：
-
-* callback: 初始化对象
-
-### 使用示例
+在app.json中配置分包配置 ：subpackages 字段声明项目的分包结构。
 
 ```js
-YCBluetoothPlugin.init((res) => {
-  // res ==> 返回初始化对象
-    app.globalData.bluetoothManager = res;
-});
+// 注意pages中如果要添加页面，不能添加 tabBar 页面， tabBar必须在主包内.
+"subPackages": [
+    {
+      "root": "lib",  // 分包根目录
+      "pages": [],  // 由于全是js文件没有页面，所以为空，用户可自行决定是否需要将页面放入分包
+      "entry": "index.js" // js入口
+    }
+  ],
 ```
 
+### 2、开始杰理认证
 
+```js
+require('../../lib/index',(mod)=>{
+      JlModel = mod
+      // 设备已连接，开始认证(注意不能重复多次认证)
+      if(app.globalData.isConnectedBluetooth){
+        JlModel && JlModel.startJLAuth()
+      }
+    }, ({ errMsg, mod }) => {
+      console.error(`path: ${mod}, ${errMsg}`)
+    })
+```
+
+### 3、导入相关API
+
+```js
+// 表盘相关API
+var RCSPOpSystemInfo;
+var RCSPOpWatchDial;
+require('../../../lib/index',(mod)=>{
+      JlModel = mod
+      // 导入管理模块
+      JlModel.getBtManager().then(({ systemInfo, watchDial }) => {
+        console.log("模块导入成功", systemInfo, watchDial);
+        RCSPOpSystemInfo = systemInfo;
+        RCSPOpWatchDial = watchDial;
+      }).catch(error => {
+        console.error("模块导入失败:", error);
+      });
+    
+    }, ({ errMsg, mod }) => {
+      console.error(`path: ${mod}, ${errMsg}`)
+    })
+```
+
+```js
+// 固件相关API
+require('../../../lib/index',(mod)=>{
+    JlModel = mod
+    JlModel.startOTA(otaConfig, {
+        onStartOTA: () => {
+            console.log("开始升级 ")
+        },
+        onNeedReconnect: (reConnectMsg) => {
+            console.log("升级回连 " + reConnectMsg)
+        },
+        onProgress: (type, progress) => {
+            console.log("进度 " + progress)
+            if (type == JlModel.UpgradeType.UPGRADE_TYPE_CHECK_FILE) {
+                console.log("读取文件...)
+            }
+            if (type == JlModel.UpgradeType.UPGRADE_TYPE_FIRMWARE) {
+                console.log("升级中...)
+            }
+        },
+       	onStopOTA: () => {
+            wx.showToast({title: '升级成功'})
+        },
+        onCancelOTA: () => {
+            wx.showToast({title: '取消升级'})
+        },
+        onError: (error, message ) => {
+            wx.showToast({title: '升级失败:'+error})
+        }
+    })
+}, ({ errMsg, mod }) => {
+    console.error(`path: ${mod}, ${errMsg}`)
+})
+
+```
 
 # 1、表盘相关
 
 ## 1.1 导入表盘模块
 
-### API
-
 ```js
-function disconnectDevice();
-```
-
-### 参数
-
-* 无
-
-### 使用示例
-
-```
+// 表盘相关API
 var RCSPOpSystemInfo;
 var RCSPOpWatchDial;
-getBtManager().then(({ RCSPOpSystemInfos, RCSPOpWatchDials }) => {
-	console.log("模块导入成功", RCSPOpSystemInfos, RCSPOpWatchDials);
-	RCSPOpSystemInfo = RCSPOpSystemInfos
-	RCSPOpWatchDial = RCSPOpWatchDials
-}).catch(error => {
-	console.error("模块导入失败:", error);
-});
+require('../../../lib/index',(mod)=>{
+      JlModel = mod
+      // 导入管理模块
+      JlModel.getBtManager().then(({ systemInfo, watchDial }) => {
+        console.log("模块导入成功", systemInfo, watchDial);
+        RCSPOpSystemInfo = systemInfo;
+        RCSPOpWatchDial = watchDial;
+      }).catch(error => {
+        console.error("模块导入失败:", error);
+      });
+    
+    }, ({ errMsg, mod }) => {
+      console.error(`path: ${mod}, ${errMsg}`)
+    })
 ```
 
-## 1.2  获取手表Flash资源文件列表
+
+
+
+
+### 1.2  获取手表Flash资源文件列表
 
 ### API
 
@@ -3549,7 +3620,74 @@ RCSPOpWatchDial?.unregisterEventCallback(callback)
 RCSPOpWatchDial?.removeAllEventCallback()
 ```
 
-# 2、相关后台API
+# 2.固件OTA
+
+### API
+
+```js
+JlModel.startOTA(otaConfig,callback)
+```
+
+### 参数
+
+* otaConfig ota配置信息
+* callback 回调
+
+### 使用示例
+
+```js
+// 配置信息    
+const otaConfig = new JlModel.OTAConfig()
+    otaConfig.isSupportNewRebootWay = true
+    otaConfig.updateFileData = this.upgradeData // 固件数据
+    console.log("upgradeData size:" + this.upgradeData.length);  
+
+JlModel.startOTA(otaConfig, {
+      onStartOTA: () => {
+        this.setData({ isShowProgress: true, mStatus: 0 })
+        // setTimeout(()=>{
+        // })
+      },
+      onNeedReconnect: (reConnectMsg) => {
+        this.setData({ mValue: 0, mStatus: 2 })
+      },
+      onProgress: (type, progress) => {
+        console.log("onProgress " + progress)
+        this.setData({
+          progress: progress
+        })
+        if (type == JlModel.UpgradeType.UPGRADE_TYPE_CHECK_FILE) {
+          this.setData({ mValue: progress, mStatus: 0,modalTitle:'读取文件...' })
+        }
+        if (type == JlModel.UpgradeType.UPGRADE_TYPE_FIRMWARE) {
+          this.setData({ mValue: progress, mStatus: 1,modalTitle:'升级中...' })
+
+        }
+      },
+      onStopOTA: () => {
+        this.hideModal()
+        this.setData({ mValue: 0, mOtaResult: 0, mStatus: 3 })
+        wx.showToast({title: '升级成功'})
+        wx.reLaunch({
+          url: '/pages/scan/index'
+        })
+      },
+      onCancelOTA: () => {
+        this.hideModal()
+        this.setData({ mValue: 0, mOtaResult: 1, mStatus: 4 })
+        // wx.showToast({title: '升级'})
+      },
+      onError: (error, message ) => {
+        this.hideModal()
+        this.setData({ mValue: 0, mOtaResult: 1, mStatus: 4, mFailReason: message })
+        wx.showToast({title: '升级失败:'+error})
+      }
+    })
+```
+
+
+
+# 3、相关后台API
 
 地址：https://apifox.com/apidoc/shared-5d65be12-1bc5-4c56-85e6-cd92b4b52c63
 

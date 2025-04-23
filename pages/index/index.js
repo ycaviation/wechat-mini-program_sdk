@@ -5,13 +5,14 @@ const {
   handleAlert,
 } = require("../../utils/alertUtil"); /**提示框工具类*/
 
+var JlModel;
 const appControlAPI = requirePlugin("hello-plugin")
 const app = getApp() // 获取应用实例
 Page({
   data: {
     blebuttonText: "off.png",/* 首页右上角连接状态图标 */
     isConnectedBluetooth: false, /* 是否连接蓝牙设备 */
-    isJL: false,
+    flag: false,
   },
   /** 
    * 生命周期回调—监听页面加载
@@ -22,13 +23,26 @@ Page({
 
     if (app.globalData.isConnectedBluetooth == true) {
       handleToast("蓝牙已连接", "warning", 3.5)
-      const flag = appControlAPI.isJieLi()
-      console.log("当前是否为杰理设备：",flag);
+      const isJL = appControlAPI.isJieLi()
+      console.log("当前是否为杰理设备：",isJL);
       that.setData({
         blebuttonText: "connect.png",
         isConnectedBluetooth: app.globalData.isConnectedBluetooth,
-        isJL: flag && app.globalData.supportOTA,
+        flag: isJL && app.globalData.supportOTA,
       })
+      // 判断是否为杰理设备并开启认证初始化
+      if(this.data.flag){
+        require('../../lib/index',(mod)=>{
+          JlModel = mod
+          // 设备已连接，开始认证
+          if(app.globalData.isConnectedBluetooth){
+            JlModel && JlModel.startJLAuth()
+          }
+        }, ({ errMsg, mod }) => {
+          console.error(`path: ${mod}, ${errMsg}`)
+        })
+      }
+
     } else {
       // 没有连接蓝牙提示
       handleToast("蓝牙未连接！点击右上角图标即可连接设备", "warning", 3.5)
