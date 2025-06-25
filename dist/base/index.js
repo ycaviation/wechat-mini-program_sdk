@@ -14,21 +14,24 @@ function getCtx (selector) {
 function Toast(options) {
     const { selector = '#toast' } = options;
     const ctx = getCtx(selector);
-
-    ctx.handleShow(options);
+    if (ctx) {
+      ctx.handleShow(options);
+    }
 }
 
 Toast.hide = function (selector = '#toast') {
     const ctx = getCtx(selector);
-
-    ctx.handleHide();
+    if (ctx) {
+      ctx.handleHide();
+    }
 };
 
 function Message(options) {
     const { selector = '#message' } = options;
     const ctx = getCtx(selector);
-
-    ctx.handleShow(options);
+    if (ctx) {
+      ctx.handleShow(options);
+    }
 }
 
 module.exports = {

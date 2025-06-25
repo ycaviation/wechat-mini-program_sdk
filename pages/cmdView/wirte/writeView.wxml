@@ -127,6 +127,7 @@
 		<i-cell title="单位设置" bindtap="unitSetting" ></i-cell>
     <i-cell title="个人信息" bindtap="userInfoSeting" ></i-cell>
     <i-cell title="发送健康内容" bindtap="sendHealthInfo" ></i-cell>
+    <i-cell title="设置女性生理周期" bindtap="settingFemalePhysiologicalCycle"></i-cell>
 
   </i-cell-group>
 </view>

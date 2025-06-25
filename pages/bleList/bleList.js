@@ -11,7 +11,8 @@ const {
   connectDevice,
   disconnectDevice,
   stopSearchDevice,
-  deinitBluetooth
+  deinitBluetooth,
+  queryDeviceBasicInfo
 } = requirePlugin("hello-plugin")
 const globalData_ = requirePlugin("hello-plugin")
 const app = getApp()
@@ -26,7 +27,8 @@ Page({
     chs: [],
     isConnectedBluetooth: false,
     BDevName: "",
-    deviceId: ""
+    deviceId: "",
+    showModal: false,
   },
   // mark : 页面下拉刷新事件
   onPullDownRefresh(){
@@ -46,25 +48,34 @@ Page({
   },
   onLoad() {
     var that = this
+    app.globalData.isSearch = true
     // this.closeBluetoothAdapter();
     // 1.初始化蓝牙
     if (!app.globalData.isConnectedBluetooth) {
-      initBluetooth(function (res) {
-        if (res == "success") {
-          // 3.开始搜索蓝牙设备
-          startSearchDevice(
-            function (res) {
-              that.setData({
-                devices: res
-              })
-            }
-          );
-          setTimeout(()=>{
-            stopSearchDevice()
-          },6000)
+      // deinitBluetooth()
+      const deviceId = wx.getStorageSync('deviceId') || app.globalData.deviceId
+      if (deviceId) {
+        this.closeBLEConnection()
+      }
+      setTimeout(()=>{
+        initBluetooth(function (res) {
+          if (res == "success") {
+            // 3.开始搜索蓝牙设备
+            startSearchDevice(
+              function (res) {
+                that.setData({
+                  devices: res
+                })
+              }
+            );
+            setTimeout(()=>{
+              stopSearchDevice()
+            },6000)
 
-        }
-      });
+          }
+        });
+      },1000)
+
     }
 
     // 2.获取蓝牙状态
@@ -77,6 +88,14 @@ Page({
       isConnectedBluetooth: app.globalData.isConnectedBluetooth,
       BDevName: app.globalData.BDevName,
       deviceId: app.globalData.deviceId
+    })
+  },
+  onShow() {
+    const deviceId = wx.getStorageSync('deviceId') || app.globalData.deviceId
+    const deviceName = wx.getStorageSync('deviceName') || app.globalData.BDevName
+    this.setData({
+      deviceId: deviceId,
+      BDevName: deviceName
     })
   },
   // 点击连接
@@ -132,6 +151,7 @@ Page({
         const idx = inArray(foundDevices, 'deviceId', device.deviceId)
         const data = {}
         if (idx === -1) {
+          console.log("这个报错？");
           data[`devices[${foundDevices.length}]`] = device
         } else {
           data[`devices[${idx}]`] = device
@@ -154,32 +174,40 @@ Page({
   createBLEConnection(e) {
     stopSearchDevice();
     var that = this
-    handleToast("正在连接", "loadin", 0)
     const ds = e.currentTarget.dataset
     const deviceId = ds.deviceId
     const name = ds.name
+    this.setData({
+      showModal: true,
+    })
 
     util.printLog("------------点击连接" + deviceId  + ", " + JSON.stringify(e))
-
     setTimeout(
       () => {
         // 连接设备
         connectDevice(deviceId, function (isTrue, res) {
           util.printLog(" 连接蓝牙回调：" + isTrue, res)
           if (isTrue) {
-            that.setData({
-              connected: true,
-              BDevName: name,
-              deviceId: deviceId,
+            wx.setStorageSync('deviceId', deviceId)
+            wx.setStorageSync('deviceName', name)
+            queryDeviceBasicInfo((state, res) =>{
+              console.log("设备类型：",res.deviceType);
+              app.globalData.deviceInfo = res
+              that.setData({
+                connected: true,
+                BDevName: name,
+                deviceId: deviceId,
+                showModal: false
+              })
+              app.globalData.deviceId = deviceId
+              app.globalData.BDevName = name
+              app.globalData.isConnectedBluetooth = true;
+              closeToast();
+              wx.reLaunch({
+                url: '/pages/index/index',
+              })
+              handleToast("连接" + name + "成功！", "success", 2)
             })
-            app.globalData.deviceId = deviceId
-            app.globalData.BDevName = name
-            app.globalData.isConnectedBluetooth = true;
-            closeToast();
-            wx.reLaunch({
-              url: '/pages/index/index',
-            })
-            handleToast("连接" + name + "成功！", "success", 2)
           } else {
             handleToast("连接" + name + "失败！" + res, "error", 3.5)
           }
@@ -197,15 +225,16 @@ Page({
     util.printLog("================开始断开连接：" + that.data.BDevName)
 
     disconnectDevice(that.data.deviceId, function (isTrue, res) {
+      wx.setStorageSync('deviceId', null)
       util.printLog(" 断开连接：" + isTrue, res)
       if (isTrue) {
         util.printLog("================断开连接成功：" + that.data.BDevName + "---res", res)
         app.globalData.isConnectedBluetooth = false;
         app.globalData.BDevName = "";
         globalData_.resetConnectGloablData();
-        // wx.reLaunch({
-        //   url: '/pages/index/index',
-        // })
+        wx.reLaunch({
+          url: '/pages/index/index',
+        })
       } else {
         util.printLog("================断开连接时发生错误：", res)
       }
@@ -232,6 +261,10 @@ Page({
       chs: [],
       name: "",
     })
+  },
+  onUnload() {
+    app.globalData.isSearch = false
   }
+
 
 })

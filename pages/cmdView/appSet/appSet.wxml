@@ -24,6 +24,8 @@
     <i-cell-group>
       <i-cell title="单次测量心率"  bindtap="startMeasureHr"></i-cell>
       <i-cell title="停止测量心率"  bindtap="stopMeasureHr"></i-cell>
+      <i-cell title="单次测量血氧"  bindtap="startMeasureBo"></i-cell>
+      <i-cell title="停止测量血氧"  bindtap="stopMeasureBo"></i-cell>
       <i-cell title="开始运动"  bindtap="controlSport"></i-cell>
     </i-cell-group>
   </i-panel>

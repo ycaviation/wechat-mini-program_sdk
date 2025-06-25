@@ -86,7 +86,20 @@ Page({
 				canvasText: that.data.canvasText + "\r设备型号: " + JSON.stringify(response)
 			})
 		});
-	},
+  },
+  /**
+   * 获取设备功能开关状态
+   */
+  queryDevcieModelStatus(){
+		var that = this
+		handleToast("获取设备功能开关状态", "loading", 0)
+		queryAPI.queryDevcieModelStatus( (state, response) => {
+			closeToast()
+			that.setData({
+				canvasText: that.data.canvasText + "\r设备功能开关状态: " + JSON.stringify(response)
+			})
+		});
+  },
 	/**
 	 * 获取实时温度
 	 */

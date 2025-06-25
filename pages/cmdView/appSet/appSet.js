@@ -71,6 +71,7 @@ const {
   continuous,
   // 功能类型
   measureHrData,
+  measureBoData,
 
   // 心电指令key
   electrodeKey,
@@ -100,6 +101,12 @@ Page({
         util.printLog(JSON.stringify(res))
         that.setData({
           canvasText: that.data.canvasText + "\n实时心率：" + JSON.stringify(res)
+        })
+        alertUtil.closeToast()
+      } else if (realTimeDataType == receivedRealTimeBloodOxygen) {
+        util.printLog(JSON.stringify(res))
+        that.setData({
+          canvasText: that.data.canvasText + "\n实时血氧：" + JSON.stringify(res)
         })
         alertUtil.closeToast()
       } else if (realTimeDataType == measureStatus) {
@@ -327,6 +334,41 @@ Page({
    */
   stopMeasureHr() {
     appControlAPI.measureHealthData(queryHealthDataInvasiveMeasurement, stop, measureHrData, (state, res) => {
+      if (state == succeed) {
+        this.setData({
+          canvasText: this.data.canvasText + "\n返回数据：" + JSON.stringify(res),
+        })
+      } else {
+        this.setData({
+          canvasText: this.data.canvasText + "\n返回数据：" + JSON.stringify(res),
+        })
+      }
+      alertUtil.closeToast()
+    })
+  },
+    /**
+   * 开始测量血氧
+   */
+  startMeasureBo() {
+    appControlAPI.measureHealthData(queryHealthDataInvasiveMeasurement, start, measureBoData, (state, res) => {
+      if (state == succeed) {
+        this.setData({
+          canvasText: this.data.canvasText + "\n返回数据：" + JSON.stringify(res),
+        })
+        this.queryRealTimeHealthData();
+      } else {
+        this.setData({
+          canvasText: this.data.canvasText + "\n返回数据：" + JSON.stringify(res),
+        })
+      }
+      alertUtil.closeToast()
+    })
+  },
+  /**
+   *手动停止测量血氧
+   */
+  stopMeasureBo() {
+    appControlAPI.measureHealthData(queryHealthDataInvasiveMeasurement, stop, measureBoData, (state, res) => {
       if (state == succeed) {
         this.setData({
           canvasText: this.data.canvasText + "\n返回数据：" + JSON.stringify(res),

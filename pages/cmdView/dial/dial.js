@@ -38,10 +38,20 @@ Page({
     modalTitle: '下载中...',
     progress: 0,
     vary_width: wx.getSystemInfoSync().windowWidth * 0.5,
+    dialsNum: 0,
   },  
   watchList:[],
+  defaultWatchList:[],
   dialData: Uint8Array.prototype,
   lastModifyTime: 0,
+  // 定义系统自带表盘排除的列表
+  systemNames: [
+    "WATCH900", "JL","SIDEBAR","BGP_W00",,"FONT",
+  ],
+  // 定义默认表盘排除的列表
+  defaultNames: [
+    "WATCH0", "WATCH1", "WATCH2", "WATCH3",
+  ],
 
   /**
    * 生命周期函数--监听页面加载
@@ -74,6 +84,7 @@ Page({
         console.log("用户token",user?.token);
         // 获取表盘
         util.getDialList(res, user?.token, (res)=>{
+          console.log("获取设备表盘信息：" + JSON.stringify(res.data));
           const dials = res.data.data;
           this.setData({ list: dials });
           wx.showToast({
@@ -95,13 +106,14 @@ Page({
                         //当前使用的表盘
                         const watch = _event.UseDialChange?.dial;
                         console.log("切换表盘",watch);
-                        this.chooseWatch(watch.path);
+                        if (watch) {
+                          this.chooseWatch(watch.path);
+                        }
                         break;
                     case 'WatchResourseFileListChange'://手表Flash资源文件列表变化
                         this.clearActive();
                         //资源文件列表
                         const resourseList = _event.WatchResourseFileListChange?.fileList;
-                        console.log("资源文件发生变化",resourseList);
                         this.reFresh(resourseList)
                         // for (let index = 0; index < resourseList.length; index++) {
                         //   const item = resourseList[index];
@@ -133,7 +145,12 @@ Page({
     const watchList = this._getWatchFile(res);
     this.watchList = watchList;
     const watchNames = new Array();
+    this.defaultWatchList = []
     watchList.forEach(watch => {
+      const name = (watch.name).toUpperCase()
+      if (this.defaultNames.includes(name)) {
+        this.defaultWatchList.push(watch);
+      }
       const array = watch.path.split("/");
       watchNames.push(array[array.length - 1]);
     });
@@ -144,16 +161,39 @@ Page({
       const fileName = names[names.length-1];
       console.log("fileName:",fileName,watchNames.includes(fileName.toUpperCase()));
       // 是否为使用中的表盘
-      dials[index].active = false;
+      dials[index].active = false
+      // 判断 watchNames 是否为 WATCH0~WATCH3
+      const isDefaultWatch = /^WATCH[0-3]$/i.test(fileName.toUpperCase());
       if (watchNames.includes(fileName.toUpperCase())) {
         // const added=true;
         dials[index].added = true;
+        dials[index].del = false; 
+        if (isDefaultWatch) {
+          dials[index].del = true; 
+        }
       } else {
         dials[index].added = false;
+        dials[index].del = true; 
       }
     }
-    this.setData({ list: dials });
-    this.getUsingWatch();
+    // 统计有效文件名数量（排除精确匹配项和BGP开头的文件）
+    const validCount = watchNames.filter(fileName => {
+      const upperCaseName = fileName.toUpperCase();
+      return (
+        !this.systemNames.includes(upperCaseName) &&    // 排除精确匹配项
+        !this.defaultNames.includes(upperCaseName) &&    // 排除精确匹配项
+        !upperCaseName.startsWith("BGP")            // 排除BGP开头
+      );
+    }).length;
+
+    console.log("现在有除了默认表盘数量：" , validCount);
+    this.setData({ 
+      list: dials ,
+      dialsNum:validCount,
+    });
+    setTimeout(()=>{
+      this.getUsingWatch();
+    },2000)
   },
   // 切换表盘
   chooseWatch(value){
@@ -186,7 +226,9 @@ Page({
     RCSPOpWatchDial?.getUsingDial().then((res) => {
       //正在使用的表盘
       console.log("当前在使用的表盘",res);
-      this.chooseWatch(res.path);
+      if (res.path) {
+        this.chooseWatch(res.path);
+      }
     }).catch((error) => {
         //失败
         console.error("当前使用表盘，失败：", error);
@@ -351,7 +393,7 @@ Page({
   },
   // 设置表盘
   _setWatch(file, index){
-    console.log("_setUsingDial:"+file);
+    console.log("_setUsingDial:"+JSON.stringify(file));
       RCSPOpWatchDial?.setUsingDial(file).then((_res)=>{
         console.log("设置表盘：",_res);
         const list= this.data.list
@@ -413,7 +455,20 @@ Page({
             wx.showToast({title:"删除表盘成功"})
            const list= this.data.list
            list[index].added=false
-           this.setData({list:list})
+           list[index].del=true
+           console.log("删除成功，开始设置默认：" + JSON.stringify(this.defaultWatchList[0]));
+           RCSPOpWatchDial?.setUsingDial(this.defaultWatchList[0]).then((_res)=>{
+             console.log("设置表盘：",_res);
+             wx.showToast({title:"设置表盘成功，"+_res})
+
+           }).catch((error)=>{
+             wx.showToast({title:"设置表盘失败，"+error})
+           })
+           this.setData({list})
+          RCSPOpWatchDial?.getWatchResourseFileList().then((res) => {
+            console.log("获取表盘列表", res);
+            this.reFresh(res)
+          })
           }).catch((error)=>{
             wx.showToast({title:"删除表盘失败，"+error})
           })
@@ -449,9 +504,19 @@ Page({
     })
     console.log("onInstall index====" + index, RCSPOpWatchDial);
     if (!this.data.list[index].added) {
+      console.log("现在有表盘数量：" + this.data.dialsNum);
+      if (this.data.dialsNum >= 2) {
+        wx.showToast({
+          title: '表盘仅能安装两个，请手动移除多余表盘',
+          icon: 'fail',
+        });
+        return
+      }
       this.download(this.data.list[index])
     } else{
-      this.setWatch(index)
+      if (!this.data.list[index].active) {
+        this.setWatch(index)
+      }
     }
   },
   // 下载
@@ -537,7 +602,15 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    wx.setKeepScreenOn({
+      keepScreenOn: true,
+      success() {
+        console.log('屏幕保持常亮设置成功');
+      },
+      fail(err) {
+        console.error('屏幕保持常亮设置失败', err);
+      }
+    });
   },
 
   /**
@@ -551,6 +624,13 @@ Page({
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
+    // 当离开页面时，可以关闭屏幕常亮
+    wx.setKeepScreenOn({
+      keepScreenOn: false,
+      success() {
+        console.log('屏幕常亮设置已关闭');
+      }
+    });
     // 注销回调
     RCSPOpWatchDial?.unregisterEventCallback(callback)
   },

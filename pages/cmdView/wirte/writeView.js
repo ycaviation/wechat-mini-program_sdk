@@ -851,4 +851,28 @@ Page({
       });
   },
 
+  // 设置女性生理周期
+  settingFemalePhysiologicalCycle(){
+    handleToast("发送健康数据", "loading", 0)
+    var that = this
+    const timestamp = 1747214859     // 经期时间
+    const durations = 7              // 持续天数
+    const cycleDays = 30             // 周期天数
+    setAPI.setFemalePhysiologicalCycle(timestamp, durations, cycleDays, (state, res) => {
+
+      if (state == 0) {
+        that.setData({
+          canvasText: that.data.canvasText + "\n设置女性生理周期：success"
+        })
+      } else {
+        that.setData({
+          canvasText: that.data.canvasText + "\n设置女性生理周期：fail"
+        })
+      }
+      closeToast()
+    })
+
+  },
+
+
 })

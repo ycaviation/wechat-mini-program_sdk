@@ -9,6 +9,7 @@
     <i-cell title="蓝牙设备主题信息" bindtap="queryDeviceTheme" ></i-cell>
     <i-cell title="蓝牙设备平台" bindtap="queryDeviceMcu" ></i-cell>
     <i-cell title="获取设备型号" bindtap="queryDevcieModel" ></i-cell>
+    <i-cell title="获取设备功能开关状态" bindtap="queryDevcieModelStatus" ></i-cell>
     <i-cell title="获取实时温度" bindtap="queryTemperature" ></i-cell>
 		<i-cell title="获取设备闹钟信息" bindtap="queryAlarmClock" ></i-cell>
 		<i-cell title="添加闹钟" bindtap="addAlarmClock" ></i-cell>

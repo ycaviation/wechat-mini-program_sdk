@@ -148,6 +148,7 @@ const deleteHealthDataHeartRate = 0x42
 const deleteHealthDataBloodPressure = 0x43
 const deleteHealthDataCombinedData = 0x44
 const deleteHealthDataInvasiveMeasurement = 0x4C
+const deleteHealthDataHistoryBody = 0x4E
 const healthDataBblockConfirm = 0x80
 
 // MARK: - 设备控制分组
@@ -421,6 +422,7 @@ module.exports = {
   deleteHealthDataHeartRate,
   deleteHealthDataBloodPressure,
   deleteHealthDataCombinedData,
+  deleteHealthDataHistoryBody,
   deleteHealthDataInvasiveMeasurement,
 
   healthDataBblockConfirm,

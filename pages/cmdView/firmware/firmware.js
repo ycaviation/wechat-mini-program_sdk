@@ -38,6 +38,14 @@ Page({
 
   chooseFile: function () {
     const that = this
+    if (app.globalData.deviceInfo.batteryPower < 40) {
+      wx.showToast({
+        title: "电量较低，请充电",
+        icon: 'none',
+        duration: 2000
+      })
+      return
+    }
     wx.chooseMessageFile({
       count: 1,
       type: 'file',
@@ -111,29 +119,30 @@ Page({
         // })
       },
       onNeedReconnect: (reConnectMsg) => {
-        this.setData({ mValue: 0, mStatus: 2 })
+        this.setData({ mValue: 0, mStatus: 2, modalTitle: "回连中..." })
       },
       onProgress: (type, progress) => {
         console.log("onProgress " + progress)
-        this.setData({
-          progress: progress
-        })
+        this.setData({progress: progress})
         if (type == JlModel.UpgradeType.UPGRADE_TYPE_CHECK_FILE) {
           this.setData({ mValue: progress, mStatus: 0,modalTitle:'读取文件...' })
         }
         if (type == JlModel.UpgradeType.UPGRADE_TYPE_FIRMWARE) {
           this.setData({ mValue: progress, mStatus: 1,modalTitle:'升级中...' })
-
         }
       },
       onStopOTA: () => {
         this.hideModal()
         this.setData({ mValue: 0, mOtaResult: 0, mStatus: 3 })
         wx.showToast({title: '升级成功'})
-        wx.reLaunch({
-          url: '/pages/scan/index'
-        })
-      },
+        wx.setStorageSync('deviceId', null)
+        setTimeout(()=>{
+          wx.reLaunch({
+            url: '/pages/index/index'
+          })
+        },2000)
+
+        },
       onCancelOTA: () => {
         this.hideModal()
         this.setData({ mValue: 0, mOtaResult: 1, mStatus: 4 })
@@ -143,6 +152,12 @@ Page({
         this.hideModal()
         this.setData({ mValue: 0, mOtaResult: 1, mStatus: 4, mFailReason: message })
         wx.showToast({title: '升级失败:'+error})
+        wx.setStorageSync('deviceId', null)
+        setTimeout(()=>{
+          wx.reLaunch({
+            url: '/pages/index/index'
+          })
+        },2000)
       }
     })
   },
@@ -164,5 +179,29 @@ Page({
       console.error(`path: ${mod}, ${errMsg}`)
     })
   },
+  onShow() {
+    console.warn("ota开启");
+    app.globalData.isOTA = true
+    wx.setKeepScreenOn({
+      keepScreenOn: true,
+      success() {
+        console.log('屏幕保持常亮设置成功');
+      },
+      fail(err) {
+        console.error('屏幕保持常亮设置失败', err);
+      }
+    });
+  },
+  onUnload() {
+    console.warn("ota关闭");
+    app.globalData.isOTA = false
+    // 当离开页面时，可以关闭屏幕常亮
+    wx.setKeepScreenOn({
+      keepScreenOn: false,
+      success() {
+        console.log('屏幕常亮设置已关闭');
+      }
+    });
+  }
 
 })

@@ -35,6 +35,7 @@ const {
   deleteHealthDataHeartRate,
   deleteHealthDataBloodPressure,
   deleteHealthDataCombinedData,
+  deleteHealthDataHistoryBody,
   deleteHealthDataInvasiveMeasurement,
 
 } = require("../../../utils/constant")
@@ -72,7 +73,7 @@ Page({
 
       healthDataAPI.deleteDeviceHealthData(deleteHealthDataStep, function (state, response) {
         that.setData({
-          canvasText: that.data.canvasText + "\r删除步数:" + JSON.stringify(state)
+          canvasText: that.data.canvasText + "\r删除步数:" + JSON.stringify(response)
         })
         // util.printLog('删除步数', state)
       })
@@ -102,7 +103,7 @@ Page({
       healthDataAPI.deleteDeviceHealthData(deleteHealthDataSleep, function (state, response) {
         // util.printLog('删除睡眠' + state)
         that.setData({
-          canvasText: that.data.canvasText + "\r删除睡眠:" + JSON.stringify(state)
+          canvasText: that.data.canvasText + "\r删除睡眠:" + JSON.stringify(response)
         })
       })
     })
@@ -129,7 +130,7 @@ Page({
       healthDataAPI.deleteDeviceHealthData(deleteHealthDataHeartRate, function (state, response) {
         // util.printLog('删除心率' + state)
         that.setData({
-          canvasText: that.data.canvasText + "\r删除心率:" + JSON.stringify(state)
+          canvasText: that.data.canvasText + "\r删除心率:" + JSON.stringify(response)
         })
 
       })
@@ -152,7 +153,7 @@ Page({
       healthDataAPI.deleteDeviceHealthData(deleteHealthDataBloodPressure, function (state, response) {
         // util.printLog('删除血压' + state)
         that.setData({
-          canvasText: that.data.canvasText + "\r删除血压:" + JSON.stringify(state)
+          canvasText: that.data.canvasText + "\r删除血压:" + JSON.stringify(response)
         })
       })
       closeToast()
@@ -197,10 +198,10 @@ Page({
         that.setData({
           canvasText: that.data.canvasText + "\n同步的数据:" + JSON.stringify(response)
         })
-        healthDataAPI.deleteDeviceHealthData(deleteHealthDataBloodPressure, function (state, response) {
-          // util.printLog('删除血压' + state)
+        healthDataAPI.deleteDeviceHealthData(deleteHealthDataHistoryBody, function (state, response) {
+          // util.printLog('删除压力' + state)
           that.setData({
-            canvasText: that.data.canvasText + "\r删除血压:" + JSON.stringify(state)
+            canvasText: that.data.canvasText + "\r删除压力:" + JSON.stringify(response)
           })
         })
         closeToast()
@@ -227,7 +228,7 @@ Page({
       healthDataAPI.deleteDeviceHealthData(queryHealthDataInvasiveMeasurement, function (state, response) {
         // util.printLog('删除血脂/尿酸' + state)
         that.setData({
-          canvasText: that.data.canvasText + "\r删除血脂/尿酸:" + JSON.stringify(state)
+          canvasText: that.data.canvasText + "\r删除血脂/尿酸:" + JSON.stringify(response)
         })
       })
       closeToast()
@@ -251,7 +252,7 @@ Page({
       healthDataAPI.deleteDeviceHealthData(deleteHealthDataCombinedData, function (state, response) {
         // util.printLog('删除组合数据' + state)
         that.setData({
-          canvasText: that.data.canvasText + "\r删除组合数据:" + JSON.stringify(state)
+          canvasText: that.data.canvasText + "\r删除组合数据:" + JSON.stringify(response)
         })
       })
       closeToast()

@@ -3,7 +3,7 @@
     <view wx:for="{{list}}" wx:for-item="item" class="grid-item"  data-index="{{index}}" >
       <view class="item-big">
       <image class="item-image" src="{{item.imgName}}"></image>
-      <image class="icon-delete" style="margin-top:auto;margin-left:auto;" src="/image/icon_delete.png" hidden="{{!item.added}}" bindtap="deleteWatch" data-index="{{index}}"></image>
+      <image class="icon-delete" style="margin-top:auto;margin-left:auto;" src="/image/icon_delete.png" hidden="{{item.del}}" bindtap="deleteWatch" data-index="{{index}}"></image>
 
       <image class="icon-select" style="margin-top:auto;margin-left:auto;" src="/image/icon_choose.png" hidden="{{!item.active}}"></image>
     </view>

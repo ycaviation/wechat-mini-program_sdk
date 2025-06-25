@@ -1,14 +1,32 @@
 <!--pages/bleList/bleList.wxml-->
 <!-- <i-button bind:click="stopScanBle" size="small" type="error">停止搜索</i-button> -->
+
+
+  <!-- 全屏遮罩层（模态弹窗） -->
+  <view 
+    wx:if="{{showModal}}" 
+    class="full-screen-modal" 
+  >
+    <!-- 这里可以放置弹窗内容，如加载提示或操作确认 -->
+    <view class="modal-content">
+      <text>正在连接设备，请稍候...</text>
+    </view>
+  </view>
+
+
 <view wx:if="{{!isConnectedBluetooth}}">
   <i-cell-group wx:for="{{devices}}">
     <i-cell title="{{item.name}}" data-device-id="{{item.deviceId}}" data-ios-device-id="{{item.iosDeviceId}}" data-name="{{item.name || item.localName}}" bind:click="createBLEConnection" label="{{item.iosDeviceId}}" value="信号强度:{{item.RSSI}}DBM">
     </i-cell>
   </i-cell-group>
+
   <view wx:if="{{devices.length==0}}">
     <i-load-more tip="正在寻找可连接设备" />
   </view>
+
+
 </view>
+
 
 <!-- 已连接显示设备信息 以及断开按钮 -->
 <view class="ok_connect_view" wx:else="{{!isConnectedBluetooth}}">

@@ -355,7 +355,7 @@ function _request(url, param, success, method = 'POST', fail = {}, complete = {}
       if (res.statusCode === 200) {
         // 请求成功的情况
         wx.showToast({
-          title: 'success',
+          title: '成功',
           icon: 'success',
           duration: 1500
         });
