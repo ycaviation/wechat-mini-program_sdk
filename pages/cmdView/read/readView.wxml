@@ -15,6 +15,8 @@
 		<i-cell title="添加闹钟" bindtap="addAlarmClock" ></i-cell>
 		<i-cell title="修改闹钟" bindtap="modityAlarmClock" ></i-cell>
     <i-cell title="删除闹钟" bindtap="deleteAlarmClock" ></i-cell>
+    <i-cell title="获取计数值" bindtap="queryCountValue" ></i-cell>
+    <i-cell title="清除计数值" bindtap="clearCountValue" ></i-cell>
     
 </i-cell-group>
 </view>

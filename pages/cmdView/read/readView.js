@@ -199,7 +199,42 @@ Page({
 		});
   },
 
+/**
+   * 获取计数值
+   */
+  queryCountValue(){
+		var that = this
+		handleToast("获取计数值", "loading", 0)
+		queryAPI.queryCountValue((state, response) => {
+			closeToast()
+			that.setData({
+				canvasText: that.data.canvasText + "\n获取计数值: " + JSON.stringify(response)
+			})
+		});
+  },
 
+  /**
+   * 清除计数值
+   */
+  clearCountValue(){
+		var that = this
+		handleToast("清除计数值", "loading", 0)
+		setAPI.clearCountValue((state, response) => {
+      closeToast()
+      if (state == constant.succeed){
+			that.setData({
+				canvasText: that.data.canvasText + "\n清除计数值: " + "succeed"
+      })
+    } else{
+      that.setData({
+				canvasText: that.data.canvasText + "\n清除计数值: " + "failed"
+      })
+    }
+      
+		});
+  },
+
+  
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
 	 */

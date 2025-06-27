@@ -19,10 +19,17 @@
   },
   "plugins": {
     "hello-plugin": {
-      "version": "3.2.4",
+      "version": "3.2.5",
       "provider": "wxe1e0a9838f57e796"
     }
   },
+  "subPackages": [
+    {
+      "root": "lib",
+      "pages": [],
+      "entry": "index.js"
+    }
+  ],
   "sitemapLocation": "sitemap.json",
   "usingComponents": {
     "i-tab-bar": "./dist/tab-bar/index",
